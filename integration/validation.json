@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "date_utc": "2026-10-27",
+  "upstream_commit": "ee8086a9773725fd1058832a9400297cf0990112",
+  "source_snapshot_tree": "bf5aa231297a805eaa48525d9b908e7f92778113",
+  "assembly_matches_source_snapshot": true,
+  "assembly_recipe_sha256": "e3b132bdeb0c44a6e407a8b59ae97f263fbb9beb636e0256bfb065249614754e",
+  "binary_sha256": "82e186a2af9db59666be3213ebdb7dca088c4252ca6e397094609a74afb59604",
+  "binary_matches_qualified_heavy16_build": true,
+  "toolchain": {
+    "rustc": "1.99.0 (b940084d7 2026-09-28)",
+    "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+    "build_profile": "development, debug=0, incremental=false",
+    "environment": "Existing IC native build environment with prebuilt canister fixtures and Nix-provided native libraries; not a fresh-host provisioning test"
+  },
+  "checks": {
+    "independent_core_tests": 66,
+    "python_client_tests": 48,
+    "browser_tests": 43,
+    "integration_script_tests": 33,
+    "native_integration_tests": 5,
+    "total": 195
+  },
+  "native_test_coverage": [
+    "instructions/cycles/rollback preserved",
+    "XNet capture and bounded exports",
+    "round/DTS accounting independent of event loss",
+    "pricing aggregates after detail truncation",
+    "Rust client and agent evidence"
+  ],
+  "source_working_copy": "Original /srv/shared/ic working files and branch/index preserved; unrelated security.md and tla.md excluded",
+  "unverified": [
+    "Full Bazel build",
+    "Fresh-host IC environment provisioning",
+    "GitHub-hosted CI execution before initial push"
+  ],
+  "local_evidence_root": "/srv/shared/demo/ic-profiler-migration-20261027"
+}

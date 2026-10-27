@@ -1,0 +1,15 @@
+[package]
+name = "ic-system-profiler"
+version.workspace = true
+authors = ["Neutrinomic contributors"]
+license = "MIT"
+edition.workspace = true
+description = "Opt-in physical resource and component profiler for IC processes"
+documentation = "https://github.com/Neutrinomic/ic-profiler"
+
+[dependencies]
+libc = { workspace = true }
+serde = { workspace = true }
+serde_cbor = { workspace = true }
+serde_json = { workspace = true }
+flate2 = { workspace = true }

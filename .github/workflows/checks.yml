@@ -1,0 +1,46 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core-and-clients:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned Rust toolchain
+        run: rustup toolchain install 1.99.0 --profile minimal
+      - name: Verify pinned integration inputs
+        run: scripts/refresh-manifest --check
+      - name: Test independent Rust profiler
+        run: cargo test --locked -p ic-system-profiler
+      - name: Test Python client and integration scripts
+        run: |
+          python3 -m unittest discover -s profiler/viewer -p 'test_*.py'
+          python3 -m unittest discover -s tests -p 'test_*.py'
+
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ic-profiler-viewer-tests" playwright@1.56.1 --no-audit --no-fund
+          "$RUNNER_TEMP/ic-profiler-viewer-tests/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Test viewer
+        run: |
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/ic-profiler-viewer-tests/node_modules/playwright" \
+            node --test profiler/viewer/test_viewer.cjs \
+              profiler/viewer/test_workspace.cjs \
+              profiler/viewer/test_system_workspace.cjs

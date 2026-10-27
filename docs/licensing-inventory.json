@@ -1,0 +1,1922 @@
+{
+  "schema_version": 1,
+  "upstream": {
+    "repository": "https://github.com/dfinity/ic",
+    "commit": "ee8086a9773725fd1058832a9400297cf0990112"
+  },
+  "project_license": {
+    "identifier": "MIT",
+    "copyright": "Copyright © 2026 Neutrinomic contributors",
+    "scope": "Original project-owned contributions only. Upstream, patch context, upstream-derived portions and embedded third-party source retain their own terms."
+  },
+  "scope_notes": [
+    "Nearest upstream LICENSE is resolved from the pinned Git tree, following LICENSE symlinks.",
+    "All 58 extracted project-addition paths are absent from this pristine upstream revision. Their upstream directory defaults describe integration locations, not authorship or derivative status.",
+    "For existing upstream files, baseline_sha256 identifies pristine source, not the patched file or exact compiled excerpt. The ordered patch hashes and project source hashes identify the integration inputs.",
+    "This baseline source inventory does not enumerate all binary dependencies, native subcomponents or downloaded canister Wasms. Generate a complete inventory and notices for the actual release candidate.",
+    "profiler/LICENSE repeats the project MIT grant for original profiler source when assembled inside IC; upstream-derived and embedded portions retain their applicable terms. Cargo package attribution identifies Neutrinomic contributors."
+  ],
+  "summary": {
+    "copied_files": 58,
+    "copied_upstream_location_defaults": {
+      "Apache-2.0": 54,
+      "LicenseRef-IC-1.0": 4
+    },
+    "patched_upstream_files": 174,
+    "patched_upstream_license_counts": {
+      "Apache-2.0": 89,
+      "LicenseRef-IC-1.0": 85
+    },
+    "embedded_paths": 40,
+    "embedded_upstream_location_defaults": {
+      "Apache-2.0": 16,
+      "LicenseRef-IC-1.0": 24
+    }
+  },
+  "upstream_license_scopes": {
+    "LICENSE": {
+      "license": "Apache-2.0",
+      "resolved_upstream_license": "LICENSE",
+      "resolved_license_sha256": "663dab5e2a11fed35cd86d277d83f52cbeac29eb2b08581d10aaacbaa3ced4ef"
+    },
+    "packages/pocket-ic/LICENSE": {
+      "license": "Apache-2.0",
+      "resolved_upstream_license": "packages/pocket-ic/LICENSE",
+      "resolved_license_sha256": "9399af3cf1787c83c905a40a95d70e4eb5b0eded34786298bed800d34cd87441"
+    },
+    "rs/consensus/LICENSE": {
+      "license": "LicenseRef-IC-1.0",
+      "resolved_upstream_license": "licenses/IC-1.0.txt",
+      "resolved_license_sha256": "3ba11e25f86c79b944d0ee682d978b66230e12032eae32fd9d4ce2f327683162"
+    },
+    "rs/embedders/LICENSE": {
+      "license": "LicenseRef-IC-1.0",
+      "resolved_upstream_license": "licenses/IC-1.0.txt",
+      "resolved_license_sha256": "3ba11e25f86c79b944d0ee682d978b66230e12032eae32fd9d4ce2f327683162"
+    },
+    "rs/execution_environment/LICENSE": {
+      "license": "LicenseRef-IC-1.0",
+      "resolved_upstream_license": "licenses/IC-1.0.txt",
+      "resolved_license_sha256": "3ba11e25f86c79b944d0ee682d978b66230e12032eae32fd9d4ce2f327683162"
+    },
+    "rs/memory_tracker/LICENSE": {
+      "license": "LicenseRef-IC-1.0",
+      "resolved_upstream_license": "licenses/IC-1.0.txt",
+      "resolved_license_sha256": "3ba11e25f86c79b944d0ee682d978b66230e12032eae32fd9d4ce2f327683162"
+    },
+    "rs/messaging/LICENSE": {
+      "license": "LicenseRef-IC-1.0",
+      "resolved_upstream_license": "licenses/IC-1.0.txt",
+      "resolved_license_sha256": "3ba11e25f86c79b944d0ee682d978b66230e12032eae32fd9d4ce2f327683162"
+    },
+    "rs/replicated_state/LICENSE": {
+      "license": "LicenseRef-IC-1.0",
+      "resolved_upstream_license": "licenses/IC-1.0.txt",
+      "resolved_license_sha256": "3ba11e25f86c79b944d0ee682d978b66230e12032eae32fd9d4ce2f327683162"
+    },
+    "rs/state_manager/LICENSE": {
+      "license": "LicenseRef-IC-1.0",
+      "resolved_upstream_license": "licenses/IC-1.0.txt",
+      "resolved_license_sha256": "3ba11e25f86c79b944d0ee682d978b66230e12032eae32fd9d4ce2f327683162"
+    },
+    "rs/xnet/LICENSE": {
+      "license": "LicenseRef-IC-1.0",
+      "resolved_upstream_license": "licenses/IC-1.0.txt",
+      "resolved_license_sha256": "3ba11e25f86c79b944d0ee682d978b66230e12032eae32fd9d4ce2f327683162"
+    }
+  },
+  "preserved_license_files": [
+    {
+      "path": "LICENSES/DFINITY-IC-LICENSE.txt",
+      "upstream_path": "LICENSE",
+      "sha256": "663dab5e2a11fed35cd86d277d83f52cbeac29eb2b08581d10aaacbaa3ced4ef"
+    },
+    {
+      "path": "LICENSES/Apache-2.0.txt",
+      "upstream_path": "licenses/Apache-2.0.txt",
+      "sha256": "6f44e3f228570e343cdb96bd929d1e8c6057ac33b411e47d77427f824e5a96ac"
+    },
+    {
+      "path": "LICENSES/IC-1.0.txt",
+      "upstream_path": "licenses/IC-1.0.txt",
+      "sha256": "3ba11e25f86c79b944d0ee682d978b66230e12032eae32fd9d4ce2f327683162"
+    },
+    {
+      "path": "LICENSES/IC-shared-1.0.txt",
+      "upstream_path": "licenses/IC-shared-1.0.txt",
+      "sha256": "760b645e617cc8ccd7eeda060ff630d939e2ffec2e4e5edc420f81a6c75ed90d"
+    },
+    {
+      "path": "LICENSES/DFINITY-PocketIC-LICENSE.txt",
+      "upstream_path": "packages/pocket-ic/LICENSE",
+      "sha256": "9399af3cf1787c83c905a40a95d70e4eb5b0eded34786298bed800d34cd87441"
+    }
+  ],
+  "copied_files": [
+    {
+      "path": "overlay/packages/pocket-ic/examples/system_profile_ledger.rs",
+      "integration_path": "packages/pocket-ic/examples/system_profile_ledger.rs",
+      "sha256": "e62cde2460827cb332868feb7988cb42ef470d6435732c1100f699897a4efeeb",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "packages/pocket-ic/LICENSE"
+    },
+    {
+      "path": "overlay/packages/pocket-ic/examples/system_profile_overhead.rs",
+      "integration_path": "packages/pocket-ic/examples/system_profile_overhead.rs",
+      "sha256": "a6604fb5c6ca33d5bbe7f39f945ae69f4946af8cff2c2271dcaca950789c1a2d",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "packages/pocket-ic/LICENSE"
+    },
+    {
+      "path": "overlay/packages/pocket-ic/src/common/storage.rs",
+      "integration_path": "packages/pocket-ic/src/common/storage.rs",
+      "sha256": "cb1ad9806e56f21fc07ec1d1d8acf797a4f1ad14ad9ebac31e64fa7bab88a715",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "packages/pocket-ic/LICENSE"
+    },
+    {
+      "path": "overlay/packages/pocket-ic/tests/memory_access_tracing.rs",
+      "integration_path": "packages/pocket-ic/tests/memory_access_tracing.rs",
+      "sha256": "8ece042a5ed4100ac7dd3ceb65d2475e0df131f71579e9e2c22293b19f420712",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "packages/pocket-ic/LICENSE"
+    },
+    {
+      "path": "overlay/packages/pocket-ic/tests/ram_storage.rs",
+      "integration_path": "packages/pocket-ic/tests/ram_storage.rs",
+      "sha256": "868fc9219181702ca84594cd4de1edf65195de0ca5bc77fe225400c3addf1c20",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "packages/pocket-ic/LICENSE"
+    },
+    {
+      "path": "overlay/packages/pocket-ic/tests/system_profiling.rs",
+      "integration_path": "packages/pocket-ic/tests/system_profiling.rs",
+      "sha256": "337eb8e7ca627c35a335b0dc152172cf5694ff0ea855132a20e6d5717f4554fc",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "packages/pocket-ic/LICENSE"
+    },
+    {
+      "path": "docs/profiling-design.md",
+      "integration_path": "profilingic.md",
+      "sha256": "3b8b29218f2e7034691d0bc93e6cb77aac5190d5ee5c4770fefe5bf35392e9e0",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "overlay/rs/cycles_account_manager/src/cycles_account_manager/system_profile.rs",
+      "integration_path": "rs/cycles_account_manager/src/cycles_account_manager/system_profile.rs",
+      "sha256": "e282f6792269161eff8c3bd87d4d9649004845b26f1e3fbd43348d8a592b2f58",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "overlay/rs/embedders/src/wasmtime_embedder/profiling.rs",
+      "integration_path": "rs/embedders/src/wasmtime_embedder/profiling.rs",
+      "sha256": "7ecbc6e161ea3d493a33b0ed4f34fee2293dda5b3fe5e71ca3851d5ac88c1352",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "rs/embedders/LICENSE"
+    },
+    {
+      "path": "overlay/rs/execution_environment/src/execution_environment/tests/runtime_costs.rs",
+      "integration_path": "rs/execution_environment/src/execution_environment/tests/runtime_costs.rs",
+      "sha256": "09fcd0e7611beca3f3013901507719605a37a29c3a073653435c0e6ca4eb8e6f",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "rs/execution_environment/LICENSE"
+    },
+    {
+      "path": "overlay/rs/execution_environment/src/scheduler/round_profile.rs",
+      "integration_path": "rs/execution_environment/src/scheduler/round_profile.rs",
+      "sha256": "49557588a9f9550585865f6796a398184e8b09941cd405dca25e7384327fc67d",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "rs/execution_environment/LICENSE"
+    },
+    {
+      "path": "overlay/rs/messaging/src/system_profile.rs",
+      "integration_path": "rs/messaging/src/system_profile.rs",
+      "sha256": "c2908f894e263926adf7c1b454dac24956b1b5db935cdbacb4f78fff76b8db71",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "rs/messaging/LICENSE"
+    },
+    {
+      "path": "profiler/README.md",
+      "integration_path": "rs/pocket_ic_server/profiling/README.md",
+      "sha256": "37b5a44e8cc06369232618fcfcae50a8b5a844ac79192e7eebda05fd94ecda39",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/mod.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/mod.rs",
+      "sha256": "611f9c8673ac609b6f0655c8ce16564444849a8541264e75e5eb669761f13648",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/server/catalog_cli.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/server/catalog_cli.rs",
+      "sha256": "cb6f8f7d3a3ed698d51c5962c922539f4c63d1009d850a15ac062a58540b5205",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/server/computation_catalog.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/server/computation_catalog.rs",
+      "sha256": "31160105d776a28f110ed117600673faffeaa03955e97f7cf0225e849947e775",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/server/computation_catalog_notes.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/server/computation_catalog_notes.rs",
+      "sha256": "56bb34fb3ca5f5f36aa37a257f8e7881989f1b5446f63454410f7eb16ab859cc",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/server/instruction_charge_rules.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/server/instruction_charge_rules.rs",
+      "sha256": "ac7595f075611869a89a1108d5660898fbaffa1d94524e8bbff3cfed1d5225fe",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/server/instruction_profiler_config.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/server/instruction_profiler_config.rs",
+      "sha256": "6a9e7cc9b90f38c00bab71d55294f0ed3bae2dad34ae9dfd0fb1943fcc577ffb",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/server/memory_access_tracing.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/server/memory_access_tracing.rs",
+      "sha256": "24d2deebc5c6a2c9d859cf22ce9d748e92b704a70a76c03108bb6e7f7dceb730",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/server/memory_access_viewer.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/server/memory_access_viewer.rs",
+      "sha256": "ffce927ee1e1e1799fce8aaa37542c0a5120008171a15562ad38a1324ae01ab0",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/server/memory_snapshot_api.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/server/memory_snapshot_api.rs",
+      "sha256": "565e9cc8f0206f33e60b9032bd60f80593fe6de473c3adabeeaeab87ff392467",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/server/memory_snapshot_image.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/server/memory_snapshot_image.rs",
+      "sha256": "7ae6238bf05f6db9683b1e6b9c3c2748fc2ec40656a3460ec3db07b777d8f2ae",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/server/memory_snapshots.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/server/memory_snapshots.rs",
+      "sha256": "d32ea8fcfa20c8a9abf6aae6b24f9edc25fd27df49764df559d80c795b5abf27",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/server/operations.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/server/operations.rs",
+      "sha256": "6aa7686cf8ef08946f1188f2af997d7765f6aa4bb62e56f20b9e5a2dac0d178a",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/server/profiling_manual.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/server/profiling_manual.rs",
+      "sha256": "041e59716ea213ee1acc37d3878e8a434f9cf630b02e45b810babec9cbacfbe0",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/server/routes.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/server/routes.rs",
+      "sha256": "371d89471c7d9cb77862de2607431f7e85df1e5fc0386aabd529e48bf43c6c3e",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/server/system_profile_api.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/server/system_profile_api.rs",
+      "sha256": "058616eb1fc767d9850d43e36dda604ade35674276b6a4ae150ed449d4b6b98e",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/server/system_profile_cli.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/server/system_profile_cli.rs",
+      "sha256": "11c59a97c7cdedf83a9f51d7f5e28f53e79991c0ca584be908d910dea18a5364",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/server/system_profile_metrics.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/server/system_profile_metrics.rs",
+      "sha256": "bf1e87db234ce7f2b4a94eadef8dd051907f5366629b7ee2e5b4ca0e77a71059",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/server/system_profile_render.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/server/system_profile_render.rs",
+      "sha256": "7e53c520566e1e94865450163c5452ed5aa0b7d4e0fac4cb446bb1a8b9c2270d",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/system/BUILD.bazel",
+      "integration_path": "rs/pocket_ic_server/profiling/system/BUILD.bazel",
+      "sha256": "abcdf896e2abf416a937c42500896dace67fe30a29b747b0e864d5406302adcc",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/system/Cargo.toml",
+      "integration_path": "rs/pocket_ic_server/profiling/system/Cargo.toml",
+      "sha256": "be8b20203b25fef1d25588d86f1ca770ef17c798ec2cb7687c5126fbf4c617c5",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/system/contract.json",
+      "integration_path": "rs/pocket_ic_server/profiling/system/contract.json",
+      "sha256": "ae4b527d549b08d5fa9bd5e4053fbeb43c693ffc8631e384bdec1fbbd19a3f75",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/system/fixtures/round_budget.json",
+      "integration_path": "rs/pocket_ic_server/profiling/system/fixtures/round_budget.json",
+      "sha256": "bf495a4ad217b9b8197c37b68f8abd561966dc315d6a6a5110dc741ec36e2434",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/system/fixtures/xnet_lifecycle.json",
+      "integration_path": "rs/pocket_ic_server/profiling/system/fixtures/xnet_lifecycle.json",
+      "sha256": "3f726f62453a19d1f73299bd553b28160a653f7f418ea56f1abdb4dbce082ed2",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/system/src/control.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/system/src/control.rs",
+      "sha256": "8d0425c8e40b0c600a0e139a114a7744c63387a49e24b03e53a0b5013c363509",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/system/src/flow.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/system/src/flow.rs",
+      "sha256": "cac9dd997b6e4483593d55c60726343642acb449d603a6d8b5bd2d0e5966f796",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/system/src/host.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/system/src/host.rs",
+      "sha256": "14b4e03ed79ab1b3b2b634267b0d259acc9aa2ff8b79098f82c82116785c38af",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/system/src/lib.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/system/src/lib.rs",
+      "sha256": "af42bd568bd4a6272a8ddb1a13f615c38ab6c0d71c45c29e1b8684c61f8539fa",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/system/src/observer.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/system/src/observer.rs",
+      "sha256": "754610e43d25d937ed8d491a682d33a3c300ce8a47551c7580f404eecb8c951b",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/system/src/report.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/system/src/report.rs",
+      "sha256": "2f36577ec26f38b68735243b07aa47bb1ffca2f4f5c2da183781adb70ca8bef8",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/system/src/retention.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/system/src/retention.rs",
+      "sha256": "84278736003008e0ff6de9d46d3a9b5b182d6be03630f2c8f22cafa16b39f75c",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/system/src/rounds.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/system/src/rounds.rs",
+      "sha256": "73359f574fed2d804c4839104a02154793dfedaaec6d2cc339bc54c6643ebd0d",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/system/src/tests.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/system/src/tests.rs",
+      "sha256": "9eec9ee446bbbbd9273a0d61e9647e79921c7179cba502516db034644af9c23b",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/system/src/types.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/system/src/types.rs",
+      "sha256": "8d816ba3476d828087fb57fa95e227d17775828f0415842ad737eba6b4f05d02",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/system/src/wire.rs",
+      "integration_path": "rs/pocket_ic_server/profiling/system/src/wire.rs",
+      "sha256": "bb438875e47f92277cd4d14da6173bf5ced1bfbebe5b9e14ea0996795118a5b4",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/viewer/README.md",
+      "integration_path": "rs/pocket_ic_server/profiling/viewer/README.md",
+      "sha256": "3092edfae2822ef51715b59c1e550e4f6b5924446f5c23edd5601182432739cd",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/viewer/agent_guide.md",
+      "integration_path": "rs/pocket_ic_server/profiling/viewer/agent_guide.md",
+      "sha256": "facb134e8bef9db23790afa64e5cce1cba48cc12fb33def71a13d887c84bcbb8",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/viewer/design/README.md",
+      "integration_path": "rs/pocket_ic_server/profiling/viewer/design/README.md",
+      "sha256": "548583ed462409873b7335eb5303693e89ba4b6a9a582e5a3d306b2cdb7b4691",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/viewer/design/reference-compute.png",
+      "integration_path": "rs/pocket_ic_server/profiling/viewer/design/reference-compute.png",
+      "sha256": "2020214397b09f9dda9b897280da2eb2f25ce2e9795a8f435d875fa21f3dcae0",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/viewer/design/reference-memory.png",
+      "integration_path": "rs/pocket_ic_server/profiling/viewer/design/reference-memory.png",
+      "sha256": "0e56a735832f59af3854fa6bc48309303721c216190eb2b8b066abc47c9dcd92",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/viewer/memory_access_viewer.py",
+      "integration_path": "rs/pocket_ic_server/profiling/viewer/memory_access_viewer.py",
+      "sha256": "d2cff5fe1a453fd807101d77cf74fd452b138cb8f5c31784594c49dd08565672",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/viewer/test_memory_access_viewer.py",
+      "integration_path": "rs/pocket_ic_server/profiling/viewer/test_memory_access_viewer.py",
+      "sha256": "91f5186b9c5f286c45f8032c5d208ee0e7db88db05f4937febf0115255e57fea",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/viewer/test_system_workspace.cjs",
+      "integration_path": "rs/pocket_ic_server/profiling/viewer/test_system_workspace.cjs",
+      "sha256": "77e12b2eb770d48c4d6d9ef89027690b58f3294a30252893bb08793622d60011",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/viewer/test_viewer.cjs",
+      "integration_path": "rs/pocket_ic_server/profiling/viewer/test_viewer.cjs",
+      "sha256": "c048e207eb6159954f2db803ab62906ca298d995d3b9c1b82e37e748e93c998c",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/viewer/test_workspace.cjs",
+      "integration_path": "rs/pocket_ic_server/profiling/viewer/test_workspace.cjs",
+      "sha256": "550b790440b6dadb2e0883d3ad73390cba87f9d3f8544f5ffcd2c25cc5f7fbd3",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "profiler/viewer/viewer.html",
+      "integration_path": "rs/pocket_ic_server/profiling/viewer/viewer.html",
+      "sha256": "96244875b342fe8b6a550b0c9a852b8b3cbfbd42bf635e2976329fa55687eead",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE"
+    }
+  ],
+  "ordered_patches": [
+    {
+      "path": "patches/ic/0001-workspace-and-build.patch",
+      "sha256": "246014891a365fa9eea2aa8e0cf36c4b97cba63fe71a0f9d44f30ca9b23aea46",
+      "upstream_files": [
+        {
+          "path": "Cargo.lock",
+          "baseline_sha256": "b03709e9b066ae30377dfa9940903e92fd2298420e308aa02ad6a7a8b23e1b37",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "Cargo.toml",
+          "baseline_sha256": "7f5468a2f0e58eca6e8fb840e5ee19f652e4d82a607f26b2581fc474265bcfe7",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "packages/pocket-ic/BUILD.bazel",
+          "baseline_sha256": "e0395f1553c3411f25bc00f2f0b4b284486645eb96200418e27d508bef1e79b9",
+          "upstream_license": "packages/pocket-ic/LICENSE"
+        },
+        {
+          "path": "packages/pocket-ic/Cargo.toml",
+          "baseline_sha256": "d25f7390eabc01480ff9d659c46138e0f3b3880f0a8fb8403dfc010726b8c779",
+          "upstream_license": "packages/pocket-ic/LICENSE"
+        },
+        {
+          "path": "rs/bitcoin/adapter/BUILD.bazel",
+          "baseline_sha256": "5f86a7a757486def98d5c29b48847e6868a4ee1707a24a778a8b0f14b3f79a57",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/bitcoin/adapter/Cargo.toml",
+          "baseline_sha256": "2c04fd71e1afe5806c25ff5033c1a3a351f5380ba0e109244f3b7543844e3fa7",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/canister_sandbox/BUILD.bazel",
+          "baseline_sha256": "2ebd1861afdcff2d54680442060a35289ad51f566d8792130ad507ea31bd24e4",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/canister_sandbox/Cargo.toml",
+          "baseline_sha256": "8a199a442e42f4f09631b8ac60b6dfe2afb822c44f9816ed59cf79ffe146bd7e",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/config/BUILD.bazel",
+          "baseline_sha256": "c700383a5105436ff17cc1831cd59951797feaecc61d071765c83156d8e29d2e",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/consensus/BUILD.bazel",
+          "baseline_sha256": "52e6d881f3ccc2ced6b10a64e38641f07cdc801f37d3ebe24a3dc3a66b26bc69",
+          "upstream_license": "rs/consensus/LICENSE"
+        },
+        {
+          "path": "rs/consensus/Cargo.toml",
+          "baseline_sha256": "1f820ccd0bd466951075a16c552c6c5939904be89f874dcf184796b6fbdc5f32",
+          "upstream_license": "rs/consensus/LICENSE"
+        },
+        {
+          "path": "rs/consensus/certification/BUILD.bazel",
+          "baseline_sha256": "cdae58ea827f85eb34664deb79e8f7b2993277e5c240a4604544fc5225e2d0f3",
+          "upstream_license": "rs/consensus/LICENSE"
+        },
+        {
+          "path": "rs/consensus/certification/Cargo.toml",
+          "baseline_sha256": "a450dfb1051823eeed04554f8656063c0212e09a410cac7f545662848b58ec88",
+          "upstream_license": "rs/consensus/LICENSE"
+        },
+        {
+          "path": "rs/consensus/dkg/BUILD.bazel",
+          "baseline_sha256": "a740553286334c88259467f5c2990c75055b1607bd4aadd094297561c3ab6ed0",
+          "upstream_license": "rs/consensus/LICENSE"
+        },
+        {
+          "path": "rs/consensus/dkg/Cargo.toml",
+          "baseline_sha256": "20e9cf1d9ff17e07d986084483f9da346b29309061f21e7e9e03945d6bd10dcc",
+          "upstream_license": "rs/consensus/LICENSE"
+        },
+        {
+          "path": "rs/consensus/idkg/BUILD.bazel",
+          "baseline_sha256": "faf854d6598e9fc18d04efaabe2463e3f85d65f920835d7ae72bd0749c2d254d",
+          "upstream_license": "rs/consensus/LICENSE"
+        },
+        {
+          "path": "rs/consensus/idkg/Cargo.toml",
+          "baseline_sha256": "3960927922821c87c73b8df344e6d66ef0efcbd7d5eed45679059c6cc4cbc6c0",
+          "upstream_license": "rs/consensus/LICENSE"
+        },
+        {
+          "path": "rs/crypto/standalone-sig-verifier/BUILD.bazel",
+          "baseline_sha256": "ff25b2a7c611be496cbe3dfcda47563a1561f05f8203b0e680096c79ce7fb62e",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/crypto/standalone-sig-verifier/Cargo.toml",
+          "baseline_sha256": "668e93a2b56e357df9d7e4bb686dc93e538270134d8b62a70bc488c28ea7ab25",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/cycles_account_manager/BUILD.bazel",
+          "baseline_sha256": "7cd5d3b8735df0db63859a641587ffcb5bd94691540d62b7c259ec1205e918e0",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/cycles_account_manager/Cargo.toml",
+          "baseline_sha256": "884635dc0e33b0728ce9c9c1200f243e48edce6a61bbcaef95879a6e4a9fdd8a",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/embedders/BUILD.bazel",
+          "baseline_sha256": "55757baa37be130dce9accaec48edde89e1f80d4b9523e722d180cccea8bec4f",
+          "upstream_license": "rs/embedders/LICENSE"
+        },
+        {
+          "path": "rs/embedders/Cargo.toml",
+          "baseline_sha256": "7b5273f8c82fe06117b15f2f066f96b1db744b1f9f3d33662dde3759da6bfe11",
+          "upstream_license": "rs/embedders/LICENSE"
+        },
+        {
+          "path": "rs/execution_environment/BUILD.bazel",
+          "baseline_sha256": "aba08442617846b7f7ff109e83039117e7bd3c228be3ed6fc834c81e09c57615",
+          "upstream_license": "rs/execution_environment/LICENSE"
+        },
+        {
+          "path": "rs/execution_environment/Cargo.toml",
+          "baseline_sha256": "3395efa1fcb694996f4895265d4afbb61e3c3972e6e85f5c287314ab39927855",
+          "upstream_license": "rs/execution_environment/LICENSE"
+        },
+        {
+          "path": "rs/http_endpoints/public/BUILD.bazel",
+          "baseline_sha256": "6afc66850201b4b6551b311fcf88b6a63ce19331b851f851f88e04ad508f9bd5",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/http_endpoints/public/Cargo.toml",
+          "baseline_sha256": "967d0af8499af14bc264812ddc6da3f1384e0ab49232f0a56592fe0f7cd7ae3a",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/http_endpoints/xnet/BUILD.bazel",
+          "baseline_sha256": "a9e272c337552ab9d5d44f2e945728a19ab5580eb15a70893f3ca4f1c17d1e09",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/http_endpoints/xnet/Cargo.toml",
+          "baseline_sha256": "1b37d3052d9f9c12f8392de88668bf563c4bbf224c5810be25f1f88c8bec4363",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/https_outcalls/adapter/BUILD.bazel",
+          "baseline_sha256": "eff1042807c14f2b725312f4cbbde5d4380c1bd7b51f923d70e3473b68cfac56",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/https_outcalls/adapter/Cargo.toml",
+          "baseline_sha256": "fbc2515860cf9384450f326c9389343712516f48fed6ad2c28f21491e03ceb42",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/https_outcalls/pricing/BUILD.bazel",
+          "baseline_sha256": "a276dcd986b02331c5ff5688365b01b42860b4e271ee52c4324a6c2d5dd6efb0",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/ingress_manager/BUILD.bazel",
+          "baseline_sha256": "bb516cdafe5209285787971252d6ccfea71d5511620998e4ffabd3a502b504d1",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/ingress_manager/Cargo.toml",
+          "baseline_sha256": "aa734ea47a67ee4bf2a4d42f543baf3929e74ef22663e912f91ec4717405ceee",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/interfaces/BUILD.bazel",
+          "baseline_sha256": "c672924289533fb87e9755f8c5d23bafeef48384366f31be9057d54483631cc6",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/limits/BUILD.bazel",
+          "baseline_sha256": "e8cca0ea39117601ba491a54cb858abe54ae597adec2e807e1e63cdccca5e42f",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/memory_tracker/BUILD.bazel",
+          "baseline_sha256": "6efde4f17814ea5cd3aa5692a71062f504576ea81145f26e71380393b927e3ea",
+          "upstream_license": "rs/memory_tracker/LICENSE"
+        },
+        {
+          "path": "rs/messaging/BUILD.bazel",
+          "baseline_sha256": "ca9a5c215a9c717d89a1b0ac020aa7877bb22741285a33cea1801372845ed55e",
+          "upstream_license": "rs/messaging/LICENSE"
+        },
+        {
+          "path": "rs/messaging/Cargo.toml",
+          "baseline_sha256": "366c4b6c3221f0054fa0b960a7375b4d213d3ba6216c9c154acfc61ca97c6315",
+          "upstream_license": "rs/messaging/LICENSE"
+        },
+        {
+          "path": "rs/p2p/consensus_manager/BUILD.bazel",
+          "baseline_sha256": "5ef628376fc3f6cf23dd338621c2521af136068c68f65f0c3cc567e431237858",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/p2p/consensus_manager/Cargo.toml",
+          "baseline_sha256": "7f9d180b3f703cb526e9bde0629ed24aa6389f46d0de56fe95cebb04fd412d3d",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/p2p/quic_transport/BUILD.bazel",
+          "baseline_sha256": "b5a2af982bb77cec2ad5cff4b577a796790d166348e0852d740485337bbc304f",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/p2p/quic_transport/Cargo.toml",
+          "baseline_sha256": "c2c009317fb16aa912cea63c08b90da43da2fe06459395beead47635fc05cd62",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/pocket_ic_server/BUILD.bazel",
+          "baseline_sha256": "2802252723c6fc8c5546b4c580aea8e1b93135dc7b156b0f7a71e49d417058c1",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/pocket_ic_server/Cargo.toml",
+          "baseline_sha256": "3eea28e330f09821f0e0f90e40359e8a233af67da1f2370c265535b33e1485af",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/replicated_state/BUILD.bazel",
+          "baseline_sha256": "7ec6932f8c668c8fc9382a0579723ee31d09f74875f81326b18c58fee014afcc",
+          "upstream_license": "rs/replicated_state/LICENSE"
+        },
+        {
+          "path": "rs/replicated_state/Cargo.toml",
+          "baseline_sha256": "cfad5ff6c4644a40350ae5109d37b7456639005f4353b1ffd6babbd6fa46c19c",
+          "upstream_license": "rs/replicated_state/LICENSE"
+        },
+        {
+          "path": "rs/state_machine_tests/BUILD.bazel",
+          "baseline_sha256": "c5f004250651b10a5b41660489b2263592559acda88df807c1d4f91d890bc65a",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/state_machine_tests/Cargo.toml",
+          "baseline_sha256": "6f204d05f3b7e414389869df54390f8dcda1c4dc2803b693d14b07662182ad74",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/state_manager/BUILD.bazel",
+          "baseline_sha256": "5c36719ac0567a0dd2581ced0af7489dc968d77ff1d1facfcff8ae97dfef876a",
+          "upstream_license": "rs/state_manager/LICENSE"
+        },
+        {
+          "path": "rs/state_manager/Cargo.toml",
+          "baseline_sha256": "66d9f7752bd1727e91d24515fec98603dd53e709f2aa74ef50b6d6a6ae0eff8a",
+          "upstream_license": "rs/state_manager/LICENSE"
+        },
+        {
+          "path": "rs/types/types/BUILD.bazel",
+          "baseline_sha256": "10e1df4008012b17e6ee8fc8aca667ea6d154e35b87d235d5861b4ee6fb309f7",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/validator/BUILD.bazel",
+          "baseline_sha256": "43c849f2495f5609e80f99fb4660fcd582e9abbd20929e31fd87aec778a58abe",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/validator/Cargo.toml",
+          "baseline_sha256": "1af9c894767bcb4f3a699c99f265c454159d88ee9f06092a145be00d206f84f9",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/xnet/payload_builder/BUILD.bazel",
+          "baseline_sha256": "bbb1ac3633c3d4d185e7c31e0453c648ba98fe977957b5e132b89346c0f8c012",
+          "upstream_license": "rs/xnet/LICENSE"
+        },
+        {
+          "path": "rs/xnet/payload_builder/Cargo.toml",
+          "baseline_sha256": "2d3fd48f544af15e995b7375c539cd05249815c514091fcdca789b228c30eeb9",
+          "upstream_license": "rs/xnet/LICENSE"
+        }
+      ]
+    },
+    {
+      "path": "patches/ic/0002-replica-runtime-hooks.patch",
+      "sha256": "8f1c2471d094a7f9a77e0c10288d83bcb45b7cd5598147c18be3456f7f3094e0",
+      "upstream_files": [
+        {
+          "path": "rs/bitcoin/adapter/src/rpc_server.rs",
+          "baseline_sha256": "9b904ba0b57b5c300efaed5594d1be23ca9c0866078205af307a07a649eadf42",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/canister_sandbox/bin/test_controller.rs",
+          "baseline_sha256": "bcc1c4b07fbbfa0353a14ea2f87eb23ec0a2e07ff580039ff1fb466a09b9be36",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/canister_sandbox/src/compiler_sandbox.rs",
+          "baseline_sha256": "aed6d608cf854779c38e5f0170bd10041278df9d59f1b1e3d7ae91c3fbc26c56",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/canister_sandbox/src/dts.rs",
+          "baseline_sha256": "a46e6ec77c7d363fc2df0f207aa05ea7b69a4884574d1dbe26254b717ed62225",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/canister_sandbox/src/dts/tests.rs",
+          "baseline_sha256": "1c381cf5ce7318d66c0b8d1dfa03fb38f8c5fc3bcfac9bdd3d5f7a2335c300ce",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/canister_sandbox/src/frame_decoder.rs",
+          "baseline_sha256": "51835a8c1e39a921de76e54fcde45a7a4fc0583dcc548692a7567d049100fd59",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/canister_sandbox/src/process.rs",
+          "baseline_sha256": "1e2d15b0afe6046b56d0def1c5fad9a3673593e913455e65acfb07a26f473ce5",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/canister_sandbox/src/protocol/ctlsvc.rs",
+          "baseline_sha256": "5bcf1d50f6f7cb9f3007b9fd6b725be7e5fc5d9a729b92c6724dc9d111e92deb",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/canister_sandbox/src/protocol/sbxsvc.rs",
+          "baseline_sha256": "9c26224335453829148f04ad68d1059bb668c05f21fa4e159c3e9cfd25a63b73",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/canister_sandbox/src/protocol/structs.rs",
+          "baseline_sha256": "dcfcd2e0c6ec11b4e880e6e6b056e4876044866f7e176b0f669f5b12d7d7dd22",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/canister_sandbox/src/replica_controller/active_execution_state_registry.rs",
+          "baseline_sha256": "88a12e441d4a88f1ee47cd14167012b9ca3cdcff4c9d467b6f8ee4dc6eb8b3d3",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/canister_sandbox/src/replica_controller/controller_service_impl.rs",
+          "baseline_sha256": "44844b1a077965cd3da2b3ccd445bbcfd04efc465ac20df9b4ee3248ac44c1cd",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/canister_sandbox/src/replica_controller/sandboxed_execution_controller.rs",
+          "baseline_sha256": "99a483b490cb469c7a256871778c70807e187fffa3ec19d11a6aa10cd015115f",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/canister_sandbox/src/sandbox_manager.rs",
+          "baseline_sha256": "1fb9728211aceb3485ed64800c3cf45dfa45b5a358285c0035c83ec7bd0dc90f",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/canister_sandbox/src/sandbox_server.rs",
+          "baseline_sha256": "f645e224d15442fa6d061303b744a7d6eb98c6d03deddecafa53198e029cc62b",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/canister_sandbox/src/transport.rs",
+          "baseline_sha256": "2b6fe62919504a1330057aed470a2caad59938313a80ab6b7641a0ccd4fd767e",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/config/src/embedders.rs",
+          "baseline_sha256": "6934d663261e600c5b89ca0533f0feb922c8a4cd1be79ce55a34ad9e15e63de9",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/consensus/certification/src/certifier.rs",
+          "baseline_sha256": "460aa8e64268e5c262695a8ad97c7db0e9cb45cc9c982e7355f90a8864a24a5d",
+          "upstream_license": "rs/consensus/LICENSE"
+        },
+        {
+          "path": "rs/consensus/dkg/src/lib.rs",
+          "baseline_sha256": "20c00319ff3c7718d05ff303f10ba7238d54cf14b57865d78409b0d080acbe2c",
+          "upstream_license": "rs/consensus/LICENSE"
+        },
+        {
+          "path": "rs/consensus/idkg/src/lib.rs",
+          "baseline_sha256": "d11e0b105c116de7ee24e117616cf834009cc4118047307b1387c17860fd7d0e",
+          "upstream_license": "rs/consensus/LICENSE"
+        },
+        {
+          "path": "rs/consensus/src/consensus/block_maker.rs",
+          "baseline_sha256": "5598c27e5f1da3ddb1e38c08eaad966d58c460bc48a08390b9778f158bb9084c",
+          "upstream_license": "rs/consensus/LICENSE"
+        },
+        {
+          "path": "rs/consensus/src/consensus/finalizer.rs",
+          "baseline_sha256": "398f2a50f53193b3c4552f2816d2487c51cc47ec8c7ca6eb48513b7a6af07e7f",
+          "upstream_license": "rs/consensus/LICENSE"
+        },
+        {
+          "path": "rs/consensus/src/consensus/notary.rs",
+          "baseline_sha256": "0688055231eea40af9d074fe13fc25cd3034aeff2b74377b90c16b4fac2bd121",
+          "upstream_license": "rs/consensus/LICENSE"
+        },
+        {
+          "path": "rs/consensus/src/consensus/payload.rs",
+          "baseline_sha256": "5c079672d9fa19333a4b58c1e4b51ede6ae5cb6d37ba745d93ef1e7c5128cf51",
+          "upstream_license": "rs/consensus/LICENSE"
+        },
+        {
+          "path": "rs/consensus/src/consensus/random_beacon_maker.rs",
+          "baseline_sha256": "cbe545e0b1c9af6e6f0983970c6e5abd73af9ca33d6025194d8bbbe8a97b94b9",
+          "upstream_license": "rs/consensus/LICENSE"
+        },
+        {
+          "path": "rs/consensus/src/consensus/random_tape_maker.rs",
+          "baseline_sha256": "95fb22db8f342a62b6fffbda343b9db1a167fa976cfa6f243aff17e9adaab4ef",
+          "upstream_license": "rs/consensus/LICENSE"
+        },
+        {
+          "path": "rs/consensus/src/consensus/validator.rs",
+          "baseline_sha256": "68011a674dbffb8494f366dbcb062caca06b5cfd288f0ba803778d9d2e1f979d",
+          "upstream_license": "rs/consensus/LICENSE"
+        },
+        {
+          "path": "rs/crypto/standalone-sig-verifier/src/lib.rs",
+          "baseline_sha256": "df2f02d37e9406fdb930f0e15c4d525e967af71aef4c25f01ac7865830eaa76e",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/cycles_account_manager/src/cycles_account_manager.rs",
+          "baseline_sha256": "a8d60620b0b797764b2a0f154023d32bf42130fc469fe83459947e2a9c4fe1e2",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/cycles_account_manager/src/cycles_account_manager/tests.rs",
+          "baseline_sha256": "c6f1db50193d6d5a68dd5a9ad65a83c0d1a82a4ce3fa9578340e28482b0e1a17",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/cycles_account_manager/src/lib.rs",
+          "baseline_sha256": "73f1f2178d3e04cafc8b9234159100bc4e78e233512dd31f6ee31d71ac3af093",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/determinism_test/src/setup.rs",
+          "baseline_sha256": "94d33956e7b7bf3c4f185eb46c81693bd88ac72369de208a5d8d0807faa92494",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/embedders/fuzz/src/compile.rs",
+          "baseline_sha256": "f661687e87f86eeb7a1c786ff79a4100481aded8a9fbf76c1de6cf11cb6a4a68",
+          "upstream_license": "rs/embedders/LICENSE"
+        },
+        {
+          "path": "rs/embedders/fuzz/src/imports.rs",
+          "baseline_sha256": "555fbd5665e71265d084c74fcecbc604a92cf3453f5e604cb14fc7ef5c2cbc0b",
+          "upstream_license": "rs/embedders/LICENSE"
+        },
+        {
+          "path": "rs/embedders/src/compilation_cache.rs",
+          "baseline_sha256": "31d055bedefb53ae78dd85f5775a43f4501d439477b1f6231bdd3e0d8ad1e54b",
+          "upstream_license": "rs/embedders/LICENSE"
+        },
+        {
+          "path": "rs/embedders/src/serialized_module.rs",
+          "baseline_sha256": "d1d434a413bac01f7f7dc6f2c9b56436e86b0fc004b582d9410d187abe00009e",
+          "upstream_license": "rs/embedders/LICENSE"
+        },
+        {
+          "path": "rs/embedders/src/wasm_executor.rs",
+          "baseline_sha256": "96ef8c669423fe4ce73adf279b9ed9e6a57c78022c5474a49f1c5891d6875c2f",
+          "upstream_license": "rs/embedders/LICENSE"
+        },
+        {
+          "path": "rs/embedders/src/wasm_utils.rs",
+          "baseline_sha256": "789117db05c092bcfcae1d49e4c30bbca41e1900232632ddd4b400a55b525e54",
+          "upstream_license": "rs/embedders/LICENSE"
+        },
+        {
+          "path": "rs/embedders/src/wasm_utils/instrumentation.rs",
+          "baseline_sha256": "75cec6d586c81326bfcbfd12ed9b2c3d43b56a8f89b3ee4defd6462436016091",
+          "upstream_license": "rs/embedders/LICENSE"
+        },
+        {
+          "path": "rs/embedders/src/wasm_utils/system_api_replacements.rs",
+          "baseline_sha256": "6149127a75ba8c5cec756ad80cf2a02f5dd8b5877f67860cfa3449349961575b",
+          "upstream_license": "rs/embedders/LICENSE"
+        },
+        {
+          "path": "rs/embedders/src/wasm_utils/validation.rs",
+          "baseline_sha256": "71fc83406b812f295d1904793e5584023becf5829d34ae1990f599bdd4caa052",
+          "upstream_license": "rs/embedders/LICENSE"
+        },
+        {
+          "path": "rs/embedders/src/wasmtime_embedder.rs",
+          "baseline_sha256": "f77ae25b9e7def2decb318f25b965f0ef6ceb585185086702007e075567de520",
+          "upstream_license": "rs/embedders/LICENSE"
+        },
+        {
+          "path": "rs/embedders/src/wasmtime_embedder/linker.rs",
+          "baseline_sha256": "4c7236d0fbfbc687b398f8005599be29bce478e34460c16fb756ca7f8f2f609f",
+          "upstream_license": "rs/embedders/LICENSE"
+        },
+        {
+          "path": "rs/embedders/src/wasmtime_embedder/signal_handler.rs",
+          "baseline_sha256": "1a128a1e24cdc4c7faf0694d1fd2620aeae1c744ce9a0cd43185891ca6da0c7d",
+          "upstream_license": "rs/embedders/LICENSE"
+        },
+        {
+          "path": "rs/embedders/src/wasmtime_embedder/system_api.rs",
+          "baseline_sha256": "0c27ad7691c44b6829f4a258f158632e65ca2dac561e770e831ffed2e00b323b",
+          "upstream_license": "rs/embedders/LICENSE"
+        },
+        {
+          "path": "rs/embedders/src/wasmtime_embedder/system_api/sandbox_safe_system_state.rs",
+          "baseline_sha256": "89025f9bc829832f9d0580cee6d0094a5bb20276ebaecc368d6ec244a819a91c",
+          "upstream_license": "rs/embedders/LICENSE"
+        },
+        {
+          "path": "rs/embedders/src/wasmtime_embedder/system_api/stable_memory.rs",
+          "baseline_sha256": "befaefeaff353473924a25e6340b0e3654b71f5e00fd0350669758f349301390",
+          "upstream_license": "rs/embedders/LICENSE"
+        },
+        {
+          "path": "rs/embedders/src/wasmtime_embedder/tests.rs",
+          "baseline_sha256": "e19c61af157dd84bb7b60c12b0c76bd8951b0168d5cbbce5a040d9e8901e5c34",
+          "upstream_license": "rs/embedders/LICENSE"
+        },
+        {
+          "path": "rs/embedders/tests/instrumentation.rs",
+          "baseline_sha256": "dcea8703c74d07f7afd36a8b86af3d946024bf99f6153652f5518d3f650c8f25",
+          "upstream_license": "rs/embedders/LICENSE"
+        },
+        {
+          "path": "rs/embedders/tests/sandbox_safe_system_state.rs",
+          "baseline_sha256": "23958d629dc3d03f2a91c48c38eaac6da154bbb07261acb481bcdd05f5917048",
+          "upstream_license": "rs/embedders/LICENSE"
+        },
+        {
+          "path": "rs/embedders/tests/system_api.rs",
+          "baseline_sha256": "0f08e54b1f2c40bccd97d110833be97ba5f93424e8c7ee6456061e241d759109",
+          "upstream_license": "rs/embedders/LICENSE"
+        },
+        {
+          "path": "rs/embedders/tests/wasmtime_embedder.rs",
+          "baseline_sha256": "eb573a2a124a405ca06371f3aeccdab0c4c0bfd406b22835fbb508d167c3675c",
+          "upstream_license": "rs/embedders/LICENSE"
+        },
+        {
+          "path": "rs/embedders/tests/wasmtime_random_memory_writes.rs",
+          "baseline_sha256": "e8d20c31839101000ea66918004e3353a4176674d0b19a93858a0360cbff171f",
+          "upstream_license": "rs/embedders/LICENSE"
+        },
+        {
+          "path": "rs/execution_environment/src/canister_manager.rs",
+          "baseline_sha256": "b4eaba87824c88cd609ad9031aeab9094384c3d628fb02514829d1b54733fcea",
+          "upstream_license": "rs/execution_environment/LICENSE"
+        },
+        {
+          "path": "rs/execution_environment/src/canister_manager/tests.rs",
+          "baseline_sha256": "9975c2d0d4a5713375fb7fbee16ffa32f75cc0a2fc65ff84cc89b7f0f54d8c58",
+          "upstream_license": "rs/execution_environment/LICENSE"
+        },
+        {
+          "path": "rs/execution_environment/src/execution/call_or_task.rs",
+          "baseline_sha256": "78e854cecf091ccfc1e30f416e70718af49f642fca7444e68454101489cefbf0",
+          "upstream_license": "rs/execution_environment/LICENSE"
+        },
+        {
+          "path": "rs/execution_environment/src/execution/common.rs",
+          "baseline_sha256": "0359f2fe3b4d137ae10e312e259ce8758dd42404964afa34edfa8d843ce652bd",
+          "upstream_license": "rs/execution_environment/LICENSE"
+        },
+        {
+          "path": "rs/execution_environment/src/execution/install.rs",
+          "baseline_sha256": "fd2584c8d6741f41bca2b6d034b137b1a29ce9d7f2bcfdee36b6b5565c500feb",
+          "upstream_license": "rs/execution_environment/LICENSE"
+        },
+        {
+          "path": "rs/execution_environment/src/execution/install_code.rs",
+          "baseline_sha256": "55406106471614195987d18bd502d9d9bc689ec550c4f7615a700b547edeb0bf",
+          "upstream_license": "rs/execution_environment/LICENSE"
+        },
+        {
+          "path": "rs/execution_environment/src/execution/response.rs",
+          "baseline_sha256": "2a7c004447f4df79df442ee5143c1eb5ac2e4a377b663dfcaf17df1c19dda0a7",
+          "upstream_license": "rs/execution_environment/LICENSE"
+        },
+        {
+          "path": "rs/execution_environment/src/execution/upgrade.rs",
+          "baseline_sha256": "ad377fe242c9bb39fad1cd75e09766cd6620e8d737338cbc899a88b5e2a6b3b5",
+          "upstream_license": "rs/execution_environment/LICENSE"
+        },
+        {
+          "path": "rs/execution_environment/src/execution_environment.rs",
+          "baseline_sha256": "a42e32e1192450b6c9051f9cd3fbfc4c74a7197104f4e5d54f22f3eb3d5bbf56",
+          "upstream_license": "rs/execution_environment/LICENSE"
+        },
+        {
+          "path": "rs/execution_environment/src/execution_environment/tests.rs",
+          "baseline_sha256": "4a1ec29f19c6d0716427603a601c01b45c1ff336ad779a4fa0e859506860a2d9",
+          "upstream_license": "rs/execution_environment/LICENSE"
+        },
+        {
+          "path": "rs/execution_environment/src/execution_environment/tests/canister_snapshots.rs",
+          "baseline_sha256": "3f07cc4e15c6ab86652f6dd78cadd9840726affa6a2fefee9f026329a6898237",
+          "upstream_license": "rs/execution_environment/LICENSE"
+        },
+        {
+          "path": "rs/execution_environment/src/hypervisor.rs",
+          "baseline_sha256": "e7a49266fd4f26d5ad2395050982fea572b0ea1c59651bb6305d848c9858a11e",
+          "upstream_license": "rs/execution_environment/LICENSE"
+        },
+        {
+          "path": "rs/execution_environment/src/lib.rs",
+          "baseline_sha256": "1834ce14466a7b852e46711a39dbcddb9a84e6c69a3da119ad1f4746eb37c230",
+          "upstream_license": "rs/execution_environment/LICENSE"
+        },
+        {
+          "path": "rs/execution_environment/src/query_handler.rs",
+          "baseline_sha256": "5511802e5858e1b8755669dccc4ca0339f715b5d0fa1a703c110fc5c01495908",
+          "upstream_license": "rs/execution_environment/LICENSE"
+        },
+        {
+          "path": "rs/execution_environment/src/query_handler/query_context.rs",
+          "baseline_sha256": "339c73ce5bb538d55c33e444b91d4e62354c523ee79bdfb5566192ea4a276210",
+          "upstream_license": "rs/execution_environment/LICENSE"
+        },
+        {
+          "path": "rs/execution_environment/src/query_handler/query_scheduler/thread_pool.rs",
+          "baseline_sha256": "82c154f5318c8f11df4d4ef39df379730459979fadc62d2ad593326f3a880890",
+          "upstream_license": "rs/execution_environment/LICENSE"
+        },
+        {
+          "path": "rs/execution_environment/src/scheduler.rs",
+          "baseline_sha256": "599be26d797690cd36453b942bf723b2c0feb33e6583e42e09bc549d5de37359",
+          "upstream_license": "rs/execution_environment/LICENSE"
+        },
+        {
+          "path": "rs/http_endpoints/public/src/call.rs",
+          "baseline_sha256": "cb9c1feda671abd374e5b50f058c5a49012ef5999abb166d955fbe57f9b92f8f",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/http_endpoints/xnet/src/lib.rs",
+          "baseline_sha256": "e02b9156ba3cb76374e6f431bde291e8db1eeddb528f812c89dab1b57fa0f3ec",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/https_outcalls/adapter/src/rpc_server.rs",
+          "baseline_sha256": "efa732d3d69fb0302a702ed789ce902ae90ce5e54168d308e5bcad5d01f18b88",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/ingress_manager/src/ingress_handler.rs",
+          "baseline_sha256": "6273a8ef1de31478865b62bda0b1a5f9265f51fac06714432eca8a975a7c76a6",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/ingress_manager/src/ingress_selector.rs",
+          "baseline_sha256": "250a208adca36304c5a900868a88777a7b5ce1a5f5be7350dbdd42ae026bbcad",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/interfaces/src/execution_environment.rs",
+          "baseline_sha256": "7786d199897123c7815a388158ee44a4b5133ede589c3cedb6446bfce1d57240",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/interfaces/src/execution_environment/heap.rs",
+          "baseline_sha256": "b9d648bf72d05d8c05783f6b1e744c11b8bb9f093892542ec57665fec703ff2e",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/memory_tracker/src/deterministic.rs",
+          "baseline_sha256": "720dfa0f9c8bcf1eb9ef5da5244b53324e2ad0630fa7c5aa835c88cde9abc7db",
+          "upstream_license": "rs/memory_tracker/LICENSE"
+        },
+        {
+          "path": "rs/memory_tracker/src/lib.rs",
+          "baseline_sha256": "809a9df0961b39614b5842370fdb030c45e460cff178d83bb6d980681387e295",
+          "upstream_license": "rs/memory_tracker/LICENSE"
+        },
+        {
+          "path": "rs/messaging/src/canister_http_spent.rs",
+          "baseline_sha256": "c8324f3d1d31c52a6097b037c3120d155aa04cb4b866c14a9b50c1a396f335e4",
+          "upstream_license": "rs/messaging/LICENSE"
+        },
+        {
+          "path": "rs/messaging/src/lib.rs",
+          "baseline_sha256": "b9fb729277166144175791cae87fa22765ed7880c77513bcdc8afd1f26455fa0",
+          "upstream_license": "rs/messaging/LICENSE"
+        },
+        {
+          "path": "rs/messaging/src/message_routing.rs",
+          "baseline_sha256": "59e4d7cfab4203ccca61b100a4d5dbf1f6fc0a70a127e603fb1b9d3215d996b9",
+          "upstream_license": "rs/messaging/LICENSE"
+        },
+        {
+          "path": "rs/messaging/src/routing/demux.rs",
+          "baseline_sha256": "9a88e718af6d719403b2eb06163113ba0216614553e11e00f7d107fabd5b150f",
+          "upstream_license": "rs/messaging/LICENSE"
+        },
+        {
+          "path": "rs/messaging/src/routing/stream_builder.rs",
+          "baseline_sha256": "acf5408519dbba92d45f4708c4b30c7dfad6adc77d70e825cd7caa79d26a1274",
+          "upstream_license": "rs/messaging/LICENSE"
+        },
+        {
+          "path": "rs/messaging/src/routing/stream_handler.rs",
+          "baseline_sha256": "3be528b9ac4c234e5333b1e10678de3a0b1b7ab06d347c6e6b9fda631da70712",
+          "upstream_license": "rs/messaging/LICENSE"
+        },
+        {
+          "path": "rs/messaging/src/state_machine.rs",
+          "baseline_sha256": "a152b9de44fc26a198ade83ea12b6f97101198e6870fb8167f9dd1e2a4b0fd97",
+          "upstream_license": "rs/messaging/LICENSE"
+        },
+        {
+          "path": "rs/messaging/src/state_machine/tests.rs",
+          "baseline_sha256": "54f1b94fbf89adeb667eddc8049bb260523d82285743b9aedce14e414f68ded8",
+          "upstream_license": "rs/messaging/LICENSE"
+        },
+        {
+          "path": "rs/p2p/consensus_manager/src/receiver.rs",
+          "baseline_sha256": "e376dd357d96a2533a4321fe86ae5ded2f293ec12e1d6ce5eb5f4d35e9476f70",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/p2p/consensus_manager/src/sender.rs",
+          "baseline_sha256": "b6c2b5d6b555c1aeff8ffb69990b1cbc93c796e39ea09b9fd437a50f39eb44cd",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/p2p/quic_transport/src/connection_handle.rs",
+          "baseline_sha256": "13b3486504f302b5576c0263637f98c6842640c17fe5a189f8403c36b6d25bf5",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/p2p/quic_transport/src/request_handler.rs",
+          "baseline_sha256": "c34ab5f05195918b0bd5b71a4061c7f89e0a4a86527768d13887b5954711a2d1",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/replay/src/player.rs",
+          "baseline_sha256": "4b6d97732e80ba6edab97c1d41ef3accfc71eb39b8790ecbe599a572412e7e9c",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/replica/src/setup_ic_stack.rs",
+          "baseline_sha256": "cb36bcf1397ea94642bde455123bb18acc7e63b2705de55e2412e336a1e55e0a",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/replicated_state/src/canister_state/execution_state.rs",
+          "baseline_sha256": "51912c8eb9f97ef6fa58c61cc82d840cf27c5cfeacefed4676ccf9e9dc0f3e61",
+          "upstream_license": "rs/replicated_state/LICENSE"
+        },
+        {
+          "path": "rs/replicated_state/src/canister_state/system_state.rs",
+          "baseline_sha256": "c3618d5b485be4ec2a2ed3801b9a5b42fcc27c82eaaccb06739935f6f98179c4",
+          "upstream_license": "rs/replicated_state/LICENSE"
+        },
+        {
+          "path": "rs/state_machine_tests/src/lib.rs",
+          "baseline_sha256": "3f4f4192ffb818e0a1cba7e9b87dd308d61120c1259b7c7e832cf9c523a6e6c9",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/state_machine_tests/src/tests.rs",
+          "baseline_sha256": "f0a0edf4863e64a0b9ad3f5cf034dd68d93244ddc7da2f7ee50b8cb202ce6c3a",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/state_manager/src/checkpoint.rs",
+          "baseline_sha256": "075ded19263655d0ac64d99a32571f7798999fe18d2db6fb0e10cd64501e653a",
+          "upstream_license": "rs/state_manager/LICENSE"
+        },
+        {
+          "path": "rs/state_manager/src/lib.rs",
+          "baseline_sha256": "735944dfeedf73bcc659fe4d97324be83f2dcbf3b99d7e626930ad75a4c246c8",
+          "upstream_license": "rs/state_manager/LICENSE"
+        },
+        {
+          "path": "rs/state_manager/src/tip.rs",
+          "baseline_sha256": "b1ffb83701b8135a89786b7676308b884952ceb3212a7fb90865d39032e507da",
+          "upstream_license": "rs/state_manager/LICENSE"
+        },
+        {
+          "path": "rs/test_utilities/embedders/src/lib.rs",
+          "baseline_sha256": "b0cefcb8699932aadfdfeac9671e8a1d5025bfb10117460ca54ae1337f50d4f1",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/test_utilities/execution_environment/src/lib.rs",
+          "baseline_sha256": "c983eb20a17b2e29854dc46c62aba6693cd3b4ea5e117d90f0b77ba23edd11f1",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/validator/src/ingress_validation.rs",
+          "baseline_sha256": "875b43c904ddc28252b303cb078b525da2051a9adb839dddfb322d472155fb54",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/xnet/payload_builder/src/lib.rs",
+          "baseline_sha256": "1c4f2ec108c035ea8aaee51c4ece4c88661fa33fe3ddf881c2dd8b7196259a5b",
+          "upstream_license": "rs/xnet/LICENSE"
+        }
+      ]
+    },
+    {
+      "path": "patches/ic/0003-pocketic-client-and-server.patch",
+      "sha256": "7f410196b9afc49b790092886ec7df292237df049bf4b0adabbff27fd9fa62c5",
+      "upstream_files": [
+        {
+          "path": "packages/pocket-ic/CHANGELOG.md",
+          "baseline_sha256": "ce7e18adf1865012664dc44a5d4833454ccbc75821f8e30a2711cc6bba664398",
+          "upstream_license": "packages/pocket-ic/LICENSE"
+        },
+        {
+          "path": "packages/pocket-ic/HOWTO.md",
+          "baseline_sha256": "b162427ccb36af6e64f13df977ba9516c932be2f035b6b627f18ceddb037b020",
+          "upstream_license": "packages/pocket-ic/LICENSE"
+        },
+        {
+          "path": "packages/pocket-ic/README.md",
+          "baseline_sha256": "ed5f7b9beb1ffbf2b918852c6504185ff259ae9f2a462e83fb5504d88173e12d",
+          "upstream_license": "packages/pocket-ic/LICENSE"
+        },
+        {
+          "path": "packages/pocket-ic/src/common/mod.rs",
+          "baseline_sha256": "0d8425556f4933209aec1b25cf8407878e02f8bfbf11159e74b28e2a2d5e3947",
+          "upstream_license": "packages/pocket-ic/LICENSE"
+        },
+        {
+          "path": "packages/pocket-ic/src/common/rest.rs",
+          "baseline_sha256": "57c1f42b37000fa40bb86e826ddac0b9a855ae324edd0543a46de41139420f46",
+          "upstream_license": "packages/pocket-ic/LICENSE"
+        },
+        {
+          "path": "packages/pocket-ic/src/lib.rs",
+          "baseline_sha256": "5c7dda6aa08ffdeade91f1ea876e9206b2e18006ce73528a55d64263002576df",
+          "upstream_license": "packages/pocket-ic/LICENSE"
+        },
+        {
+          "path": "packages/pocket-ic/src/nonblocking.rs",
+          "baseline_sha256": "114ed075d12721ea0584816f10edd61301ec694ab99e493d3eb0b4f33b85c546",
+          "upstream_license": "packages/pocket-ic/LICENSE"
+        },
+        {
+          "path": "packages/pocket-ic/tests/tests.rs",
+          "baseline_sha256": "34dab0083000ae785cf41976deb069b528b6e6d20fdfc330be5b5f74baacc155",
+          "upstream_license": "packages/pocket-ic/LICENSE"
+        },
+        {
+          "path": "rs/pocket_ic_server/CHANGELOG.md",
+          "baseline_sha256": "383884f2b8a9dbc502ffbf11b6cdaf0793c6afdb4e79231d2df6f61f1488e6f2",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/pocket_ic_server/src/lib.rs",
+          "baseline_sha256": "d3c7f181724ec370e84cd3b7520757869fc15a28fac6cb49a313a0258ca80fbe",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/pocket_ic_server/src/main.rs",
+          "baseline_sha256": "7bd35b4c4d9d5c918f71f25c510a17c645fab395efac6c2c461f434ab7e235c7",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/pocket_ic_server/src/pocket_ic.rs",
+          "baseline_sha256": "cc476d862f5eb03cfed82706b47ef7830288315a6fc5a2af18ee273d8be1b198",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/pocket_ic_server/src/state_api/routes.rs",
+          "baseline_sha256": "924bd7807d0e6e7fe31097de357ffd97176c19015cd382f6a62fbd158b0c0f5c",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/pocket_ic_server/src/state_api/state.rs",
+          "baseline_sha256": "eab7b0b03af804c14f414f0e5d63cdcedc2075f7969ab7bdeae7977297fa45ae",
+          "upstream_license": "LICENSE"
+        }
+      ]
+    }
+  ],
+  "embedded_paths": [
+    {
+      "path": "rs/config/src/embedders.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "6934d663261e600c5b89ca0533f0feb922c8a4cd1be79ce55a34ad9e15e63de9"
+    },
+    {
+      "path": "rs/config/src/execution_environment.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "ee8353d7ce0f9f30b3ef18b0f31784d63dae4a6fd9f9152d7c80ace563e87e28"
+    },
+    {
+      "path": "rs/config/src/message_routing.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/computation_catalog_notes.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "fb8af2abc92279d9235480e2205fb04908db42c0f726a60f9948698b0837cc5d"
+    },
+    {
+      "path": "rs/config/src/subnet_config.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/computation_catalog_notes.rs",
+          "macro": "include_str"
+        },
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "e168eb929b47908879c25267334fb7105be7239f18590875760f3e27508ac4d6"
+    },
+    {
+      "path": "rs/cycles_account_manager/src/cycles_account_manager.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "a8d60620b0b797764b2a0f154023d32bf42130fc469fe83459947e2a9c4fe1e2"
+    },
+    {
+      "path": "rs/embedders/src/wasm_executor.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/embedders/LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "96ef8c669423fe4ce73adf279b9ed9e6a57c78022c5474a49f1c5891d6875c2f"
+    },
+    {
+      "path": "rs/embedders/src/wasm_utils/instrumentation.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/computation_catalog.rs",
+          "macro": "include_str"
+        },
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/embedders/LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "75cec6d586c81326bfcbfd12ed9b2c3d43b56a8f89b3ee4defd6462436016091"
+    },
+    {
+      "path": "rs/embedders/src/wasm_utils/system_api_replacements.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/embedders/LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "6149127a75ba8c5cec756ad80cf2a02f5dd8b5877f67860cfa3449349961575b"
+    },
+    {
+      "path": "rs/embedders/src/wasmtime_embedder.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/embedders/LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "f77ae25b9e7def2decb318f25b965f0ef6ceb585185086702007e075567de520"
+    },
+    {
+      "path": "rs/embedders/src/wasmtime_embedder/linker.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/embedders/LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "4c7236d0fbfbc687b398f8005599be29bce478e34460c16fb756ca7f8f2f609f"
+    },
+    {
+      "path": "rs/embedders/src/wasmtime_embedder/profiling.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/computation_catalog_notes.rs",
+          "macro": "include_str"
+        },
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/embedders/LICENSE",
+      "exists_at_upstream_pin": false,
+      "project_path": "overlay/rs/embedders/src/wasmtime_embedder/profiling.rs",
+      "project_sha256": "7ecbc6e161ea3d493a33b0ed4f34fee2293dda5b3fe5e71ca3851d5ac88c1352"
+    },
+    {
+      "path": "rs/embedders/src/wasmtime_embedder/system_api/sandbox_safe_system_state.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/embedders/LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "89025f9bc829832f9d0580cee6d0094a5bb20276ebaecc368d6ec244a819a91c"
+    },
+    {
+      "path": "rs/embedders/src/wasmtime_embedder/system_api_complexity.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/computation_catalog.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/embedders/LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "5088046458dfa282f5efe526ce1f3ae0f1d57d6ba29b844c409bb86aaf886a43"
+    },
+    {
+      "path": "rs/execution_environment/src/canister_manager.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/computation_catalog_notes.rs",
+          "macro": "include_str"
+        },
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/execution_environment/LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "b4eaba87824c88cd609ad9031aeab9094384c3d628fb02514829d1b54733fcea"
+    },
+    {
+      "path": "rs/execution_environment/src/execution/common.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/execution_environment/LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "0359f2fe3b4d137ae10e312e259ce8758dd42404964afa34edfa8d843ce652bd"
+    },
+    {
+      "path": "rs/execution_environment/src/execution/install.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/execution_environment/LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "fd2584c8d6741f41bca2b6d034b137b1a29ce9d7f2bcfdee36b6b5565c500feb"
+    },
+    {
+      "path": "rs/execution_environment/src/execution/install_code.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/execution_environment/LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "55406106471614195987d18bd502d9d9bc689ec550c4f7615a700b547edeb0bf"
+    },
+    {
+      "path": "rs/execution_environment/src/execution/response.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/execution_environment/LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "2a7c004447f4df79df442ee5143c1eb5ac2e4a377b663dfcaf17df1c19dda0a7"
+    },
+    {
+      "path": "rs/execution_environment/src/execution/upgrade.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/execution_environment/LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "ad377fe242c9bb39fad1cd75e09766cd6620e8d737338cbc899a88b5e2a6b3b5"
+    },
+    {
+      "path": "rs/execution_environment/src/execution_environment.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/execution_environment/LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "a42e32e1192450b6c9051f9cd3fbfc4c74a7197104f4e5d54f22f3eb3d5bbf56"
+    },
+    {
+      "path": "rs/execution_environment/src/lib.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/execution_environment/LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "1834ce14466a7b852e46711a39dbcddb9a84e6c69a3da119ad1f4746eb37c230"
+    },
+    {
+      "path": "rs/execution_environment/src/query_handler/query_context.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/execution_environment/LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "339c73ce5bb538d55c33e444b91d4e62354c523ee79bdfb5566192ea4a276210"
+    },
+    {
+      "path": "rs/execution_environment/src/scheduler.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/computation_catalog_notes.rs",
+          "macro": "include_str"
+        },
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/execution_environment/LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "599be26d797690cd36453b942bf723b2c0feb33e6583e42e09bc549d5de37359"
+    },
+    {
+      "path": "rs/https_outcalls/pricing/src/fees.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "68c4fd65451aed5333f6d3654d115157ec1bf390353596efcd5bb2c8cdea8c25"
+    },
+    {
+      "path": "rs/interfaces/src/execution_environment.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/computation_catalog_notes.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "7786d199897123c7815a388158ee44a4b5133ede589c3cedb6446bfce1d57240"
+    },
+    {
+      "path": "rs/limits/src/lib.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "2caafa5378651592d9bde03b1ca3162c66860b945ba0fe8839d8e8f9e55686ea"
+    },
+    {
+      "path": "rs/memory_tracker/src/deterministic.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/memory_tracker/LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "720dfa0f9c8bcf1eb9ef5da5244b53324e2ad0630fa7c5aa835c88cde9abc7db"
+    },
+    {
+      "path": "rs/messaging/src/canister_http_spent.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/messaging/LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "c8324f3d1d31c52a6097b037c3120d155aa04cb4b866c14a9b50c1a396f335e4"
+    },
+    {
+      "path": "rs/messaging/src/state_machine.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/messaging/LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "a152b9de44fc26a198ade83ea12b6f97101198e6870fb8167f9dd1e2a4b0fd97"
+    },
+    {
+      "path": "rs/pocket_ic_server/profiling/server/memory_access_tracing.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/computation_catalog_notes.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "LICENSE",
+      "exists_at_upstream_pin": false,
+      "project_path": "profiler/server/memory_access_tracing.rs",
+      "project_sha256": "24d2deebc5c6a2c9d859cf22ce9d748e92b704a70a76c03108bb6e7f7dceb730"
+    },
+    {
+      "path": "rs/pocket_ic_server/profiling/system/fixtures/round_budget.json",
+      "included_by": [
+        {
+          "including_path": "profiler/system/src/tests.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "LICENSE",
+      "exists_at_upstream_pin": false,
+      "project_path": "profiler/system/fixtures/round_budget.json",
+      "project_sha256": "bf495a4ad217b9b8197c37b68f8abd561966dc315d6a6a5110dc741ec36e2434"
+    },
+    {
+      "path": "rs/pocket_ic_server/profiling/system/fixtures/xnet_lifecycle.json",
+      "included_by": [
+        {
+          "including_path": "profiler/system/src/flow.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "LICENSE",
+      "exists_at_upstream_pin": false,
+      "project_path": "profiler/system/fixtures/xnet_lifecycle.json",
+      "project_sha256": "3f726f62453a19d1f73299bd553b28160a653f7f418ea56f1abdb4dbce082ed2"
+    },
+    {
+      "path": "rs/pocket_ic_server/profiling/viewer/agent_guide.md",
+      "included_by": [
+        {
+          "including_path": "profiler/server/memory_access_viewer.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "LICENSE",
+      "exists_at_upstream_pin": false,
+      "project_path": "profiler/viewer/agent_guide.md",
+      "project_sha256": "facb134e8bef9db23790afa64e5cce1cba48cc12fb33def71a13d887c84bcbb8"
+    },
+    {
+      "path": "rs/pocket_ic_server/profiling/viewer/viewer.html",
+      "included_by": [
+        {
+          "including_path": "profiler/server/memory_access_viewer.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "LICENSE",
+      "exists_at_upstream_pin": false,
+      "project_path": "profiler/viewer/viewer.html",
+      "project_sha256": "96244875b342fe8b6a550b0c9a852b8b3cbfbd42bf635e2976329fa55687eead"
+    },
+    {
+      "path": "rs/pocket_ic_server/src/state_api/state.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/computation_catalog_notes.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "eab7b0b03af804c14f414f0e5d63cdcedc2075f7969ab7bdeae7977297fa45ae"
+    },
+    {
+      "path": "rs/replicated_state/src/canister_state/system_state.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/computation_catalog_notes.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/replicated_state/LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "c3618d5b485be4ec2a2ed3801b9a5b42fcc27c82eaaccb06739935f6f98179c4"
+    },
+    {
+      "path": "rs/replicated_state/src/canister_state/system_state/wasm_chunk_store.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/computation_catalog_notes.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/replicated_state/LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "1464931ce5f34aed30f32b5d8c3673593286a0e248f4a4790b6cf146eb698cb9"
+    },
+    {
+      "path": "rs/replicated_state/src/replicated_state.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/instruction_charge_rules.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "rs/replicated_state/LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "37d91634cf41adc70b9a8d1c18a124a2753e9b400580d91181b7c2492a4b6b50"
+    },
+    {
+      "path": "rs/state_machine_tests/src/lib.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/computation_catalog_notes.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "3f4f4192ffb818e0a1cba7e9b87dd308d61120c1259b7c7e832cf9c523a6e6c9"
+    },
+    {
+      "path": "rs/types/types/src/canister_http.rs",
+      "included_by": [
+        {
+          "including_path": "profiler/server/computation_catalog_notes.rs",
+          "macro": "include_str"
+        }
+      ],
+      "upstream_location_license": "LICENSE",
+      "exists_at_upstream_pin": true,
+      "baseline_sha256": "03b9e84c1e225e33ad5a898f3641856bb3aee3e2dfcffd355a4dec7cbf9a922d"
+    }
+  ],
+  "inventory_sha256": "9637b71d33aca4ab9ad8479ac8e76588fd1755bdd162174bef607f75cd3c83a6"
+}

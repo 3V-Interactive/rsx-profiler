@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "run_id": "synthetic-round-fixture",
+  "query_id": "synthetic-round-fixture-rounds",
+  "rounds": {
+    "rows": [
+      {
+        "id": "fixture-app-7",
+        "pid": "123",
+        "subnet_id": "application-subnet",
+        "round": "7",
+        "round_kind": "ordinary",
+        "config_id": "fixture-config",
+        "start_ns": "100",
+        "end_ns": "2000",
+        "initial_instructions": "2000000001",
+        "remaining_instructions": "-22047999",
+        "management_initial_instructions": "250000000",
+        "management_remaining_instructions": "250000000",
+        "finalization_instructions": "48000",
+        "finalized_canisters": "4",
+        "sum_worker_consumed": "2532000000",
+        "guest_instructions": "2500000000",
+        "dirty_page_copy_instructions": "2000000",
+        "execution_round_instructions": "2502000000",
+        "execution_overhead_instructions": "6000000",
+        "canister_overhead_instructions": "24000000",
+        "slice_count": "3",
+        "completed_messages": "3",
+        "omitted_iterations": "0",
+        "stop_reasons": [
+          "round_instruction_limit"
+        ],
+        "global_budget_consumed": "2022048000",
+        "initial_counter_exhausted": true,
+        "nominal_budget_exceeded": false,
+        "nominal_headroom_instructions": "1977952000",
+        "reserved_instructions": "1999999999",
+        "accounting_reconciles": true,
+        "details_complete": true,
+        "iterations": [
+          {
+            "iteration": "0",
+            "budget_before": "2000000001",
+            "budget_after": "987976001",
+            "max_worker_consumed": "1012000000",
+            "sum_worker_consumed": "1522000000",
+            "finalization_instructions": "24000",
+            "workers": [
+              {
+                "worker": "0",
+                "start_ns": "100",
+                "end_ns": "1000",
+                "initial_instructions": "2000000001",
+                "remaining_instructions": "988000001",
+                "consumed_instructions": "1012000000",
+                "guest_instructions": "1000000000",
+                "dirty_page_copy_instructions": "2000000",
+                "execution_round_instructions": "1002000000",
+                "execution_overhead_instructions": "2000000",
+                "canister_overhead_instructions": "8000000",
+                "slice_count": "1",
+                "completed_messages": "1",
+                "canisters": [
+                  {
+                    "canister_id": "canister-0",
+                    "pass": "0",
+                    "start_ns": "100",
+                    "end_ns": "1000",
+                    "initial_instructions": "2000000001",
+                    "remaining_instructions": "988000001",
+                    "guest_instructions": "1000000000",
+                    "dirty_page_copy_instructions": "2000000",
+                    "execution_round_instructions": "1002000000",
+                    "execution_overhead_instructions": "2000000",
+                    "canister_overhead_instructions": "8000000",
+                    "completed_message_instructions": "1000000000",
+                    "slice_count": "1",
+                    "completed_messages": "1",
+                    "slices": [
+                      {
+                        "slice": "0",
+                        "start_ns": "100",
+                        "end_ns": "1000",
+                        "kind": "ingress",
+                        "method": "transfer",
+                        "logical_execution_id": "ingress:test-0",
+                        "guest_instructions": "1000000000",
+                        "dirty_page_copy_instructions": "2000000",
+                        "execution_round_instructions": "1002000000",
+                        "execution_overhead_instructions": "2000000",
+                        "completed_message_instructions": "1000000000",
+                        "completed": true
+                      }
+                    ],
+                    "omitted_slices": "0",
+                    "stop_reasons": [
+                      "no_input"
+                    ]
+                  }
+                ],
+                "omitted_canister_passes": "0",
+                "stop_reasons": [
+                  "all_canisters_processed"
+                ]
+              },
+              {
+                "worker": "1",
+                "start_ns": "100",
+                "end_ns": "1000",
+                "initial_instructions": "2000000001",
+                "remaining_instructions": "1490000001",
+                "consumed_instructions": "510000000",
+                "guest_instructions": "500000000",
+                "dirty_page_copy_instructions": "0",
+                "execution_round_instructions": "500000000",
+                "execution_overhead_instructions": "2000000",
+                "canister_overhead_instructions": "8000000",
+                "slice_count": "1",
+                "completed_messages": "1",
+                "canisters": [
+                  {
+                    "canister_id": "canister-1",
+                    "pass": "0",
+                    "start_ns": "100",
+                    "end_ns": "1000",
+                    "initial_instructions": "2000000001",
+                    "remaining_instructions": "1490000001",
+                    "guest_instructions": "500000000",
+                    "dirty_page_copy_instructions": "0",
+                    "execution_round_instructions": "500000000",
+                    "execution_overhead_instructions": "2000000",
+                    "canister_overhead_instructions": "8000000",
+                    "completed_message_instructions": "500000000",
+                    "slice_count": "1",
+                    "completed_messages": "1",
+                    "slices": [
+                      {
+                        "slice": "0",
+                        "start_ns": "100",
+                        "end_ns": "1000",
+                        "kind": "ingress",
+                        "method": "transfer",
+                        "logical_execution_id": "ingress:test-1",
+                        "guest_instructions": "500000000",
+                        "dirty_page_copy_instructions": "0",
+                        "execution_round_instructions": "500000000",
+                        "execution_overhead_instructions": "2000000",
+                        "completed_message_instructions": "500000000",
+                        "completed": true
+                      }
+                    ],
+                    "omitted_slices": "0",
+                    "stop_reasons": [
+                      "no_input"
+                    ]
+                  }
+                ],
+                "omitted_canister_passes": "0",
+                "stop_reasons": [
+                  "all_canisters_processed"
+                ]
+              }
+            ],
+            "omitted_workers": "0",
+            "stop_reasons": [],
+            "global_budget_consumed": "1012024000",
+            "accounting_reconciles": true
+          },
+          {
+            "iteration": "1",
+            "budget_before": "987976001",
+            "budget_after": "-22047999",
+            "max_worker_consumed": "1010000000",
+            "sum_worker_consumed": "1010000000",
+            "finalization_instructions": "24000",
+            "workers": [
+              {
+                "worker": "0",
+                "start_ns": "100",
+                "end_ns": "1000",
+                "initial_instructions": "987976001",
+                "remaining_instructions": "-22023999",
+                "consumed_instructions": "1010000000",
+                "guest_instructions": "1000000000",
+                "dirty_page_copy_instructions": "0",
+                "execution_round_instructions": "1000000000",
+                "execution_overhead_instructions": "2000000",
+                "canister_overhead_instructions": "8000000",
+                "slice_count": "1",
+                "completed_messages": "1",
+                "canisters": [
+                  {
+                    "canister_id": "canister-0",
+                    "pass": "0",
+                    "start_ns": "100",
+                    "end_ns": "1000",
+                    "initial_instructions": "987976001",
+                    "remaining_instructions": "-22023999",
+                    "guest_instructions": "1000000000",
+                    "dirty_page_copy_instructions": "0",
+                    "execution_round_instructions": "1000000000",
+                    "execution_overhead_instructions": "2000000",
+                    "canister_overhead_instructions": "8000000",
+                    "completed_message_instructions": "1000000000",
+                    "slice_count": "1",
+                    "completed_messages": "1",
+                    "slices": [
+                      {
+                        "slice": "0",
+                        "start_ns": "100",
+                        "end_ns": "1000",
+                        "kind": "ingress",
+                        "method": "transfer",
+                        "logical_execution_id": "ingress:test-0",
+                        "guest_instructions": "1000000000",
+                        "dirty_page_copy_instructions": "0",
+                        "execution_round_instructions": "1000000000",
+                        "execution_overhead_instructions": "2000000",
+                        "completed_message_instructions": "1000000000",
+                        "completed": true
+                      }
+                    ],
+                    "omitted_slices": "0",
+                    "stop_reasons": [
+                      "no_input"
+                    ]
+                  }
+                ],
+                "omitted_canister_passes": "0",
+                "stop_reasons": [
+                  "all_canisters_processed"
+                ]
+              },
+              {
+                "worker": "1",
+                "start_ns": "100",
+                "end_ns": "1000",
+                "initial_instructions": "987976001",
+                "remaining_instructions": "987976001",
+                "consumed_instructions": "0",
+                "guest_instructions": "0",
+                "dirty_page_copy_instructions": "0",
+                "execution_round_instructions": "0",
+                "execution_overhead_instructions": "0",
+                "canister_overhead_instructions": "0",
+                "slice_count": "0",
+                "completed_messages": "0",
+                "canisters": [],
+                "omitted_canister_passes": "0",
+                "stop_reasons": [
+                  "all_canisters_processed"
+                ]
+              }
+            ],
+            "omitted_workers": "0",
+            "stop_reasons": [
+              "round_instruction_limit"
+            ],
+            "global_budget_consumed": "1010024000",
+            "accounting_reconciles": true
+          }
+        ]
+      }
+    ],
+    "configurations": {
+      "fixture-config": {
+        "scheduler_cores": "4",
+        "max_instructions_per_round": "4000000000",
+        "max_instructions_per_message": "40000000000",
+        "max_instructions_per_query_message": "5000000000",
+        "max_instructions_per_slice": "2000000000",
+        "max_instructions_per_install_code": "300000000000",
+        "max_instructions_per_install_code_slice": "2000000000",
+        "instruction_overhead_per_execution": "2000000",
+        "instruction_overhead_per_canister": "8000000",
+        "instruction_overhead_per_canister_for_finalization": "12000",
+        "max_heap_delta_per_iteration_bytes": "100000000",
+        "deterministic_time_slicing": true,
+        "source": "synthetic UI regression fixture; runtime values are collected from SchedulerConfig"
+      }
+    },
+    "summary": {
+      "round_count": "1",
+      "by_subnet": [
+        {
+          "subnet_id": "application-subnet",
+          "round_count": "1",
+          "guest_instructions": "2500000000",
+          "slice_count": "3",
+          "global_budget_consumed": "2022048000"
+        }
+      ]
+    },
+    "coverage": {
+      "status": "complete",
+      "generic_event_loss_independent": true,
+      "details_complete": true,
+      "scope": "synthetic fixture only"
+    },
+    "pagination": {
+      "cursor": "0",
+      "limit": "1000",
+      "total": "1",
+      "next_cursor": null
+    }
+  }
+}

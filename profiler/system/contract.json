@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "run_id": "run-123",
+  "query_id": "run-123-12-abc",
+  "status": "running",
+  "name": "ledger",
+  "revision": "12",
+  "scope": {
+    "backend": "pocketic",
+    "root_pid": 123,
+    "include_descendants": true,
+    "instance_id": 0,
+    "resource_scope": "observed_process_tree",
+    "observed_nodes": [
+      "local"
+    ],
+    "isolated": false
+  },
+  "window": {
+    "clock": "host_monotonic",
+    "start_ns": "0",
+    "end_ns": "1000000000",
+    "elapsed_ns": "1000000000",
+    "foreground_finished": false,
+    "drain_finished": false
+  },
+  "quality": {
+    "dropped_events": "0",
+    "dropped_samples": "0",
+    "transport_dropped": "0",
+    "unresolved_joins": "0",
+    "sampling_interval_ms": 100,
+    "resource_completeness": "sampled",
+    "component_completeness": "instrumented_scopes"
+  },
+  "coverage": {
+    "status": "partial",
+    "components": [],
+    "unavailable": [
+      "p2p",
+      "distributed_consensus",
+      "owned_wire_bytes",
+      "kernel_cache_hits",
+      "perf_samples"
+    ]
+  },
+  "summary": {
+    "elapsed_ns": "1000000000",
+    "cpu_time_ns": "200000000",
+    "user_cpu_ns": "150000000",
+    "system_cpu_ns": "50000000",
+    "average_core_equivalents": 0.2,
+    "eligible_cpu_count": 8,
+    "capacity_utilization": 0.025,
+    "peak_rss_bytes": "100000000",
+    "peak_pss_bytes": null,
+    "peak_cgroup_memory_bytes": null,
+    "read_bytes": "4096",
+    "write_bytes": "8192",
+    "minor_faults": "12",
+    "major_faults": "1",
+    "attributed_cpu_ns": "120000000",
+    "unattributed_cpu_ns": "80000000",
+    "event_count": "3",
+    "sample_count": "10",
+    "completed_root_requests": null,
+    "operations_per_second": null,
+    "p95_latency_ns": null,
+    "storage_source": "proc_storage_accounting",
+    "memory_source": "summed_rss_not_unique",
+    "cpu_source": "proc_process_tree",
+    "network_bytes": null
+  },
+  "components": [
+    {
+      "component_id": "ic.execution.scheduler",
+      "label": "Scheduler",
+      "exclusive_cpu_ns": "120000000",
+      "inclusive_cpu_ns": "180000000",
+      "wall_ns": "800000000",
+      "exclusive_wall_ns": "700000000",
+      "count": "3",
+      "process_ids": [
+        123
+      ],
+      "attribution": "measured_scope"
+    }
+  ],
+  "resources": {
+    "samples": [
+      {
+        "sequence": "0",
+        "time_ns": "0",
+        "cpu_time_ns": "0",
+        "user_cpu_ns": "0",
+        "system_cpu_ns": "0",
+        "rss_bytes": "90000000",
+        "pss_bytes": null,
+        "cgroup_memory_bytes": null,
+        "read_bytes": "0",
+        "write_bytes": "0",
+        "minor_faults": "0",
+        "major_faults": "0",
+        "process_count": 1,
+        "processes": []
+      }
+    ],
+    "memory_source": "summed_rss_not_unique",
+    "cpu_source": "proc_process_tree",
+    "storage_source": "proc_storage_accounting"
+  },
+  "events": [
+    {
+      "id": "123:1",
+      "sequence": "0",
+      "component_id": "ic.execution.scheduler",
+      "operation": "scope",
+      "kind": "scope",
+      "pid": 123,
+      "tid": 124,
+      "thread_incarnation": "1",
+      "process_start_ticks": "42",
+      "start_ns": "1000000",
+      "end_ns": "201000000",
+      "wall_ns": "200000000",
+      "exclusive_wall_ns": "180000000",
+      "cpu_ns": "10000000",
+      "exclusive_cpu_ns": "8000000",
+      "parent_id": null,
+      "attributes": {
+        "canister_id": "aaaaa-aa"
+      }
+    }
+  ],
+  "flows": {
+    "edges": [],
+    "events": [],
+    "completeness": "observed_links",
+    "critical_path": null
+  },
+  "limits": {
+    "events": [],
+    "configuration": {},
+    "completeness": "instrumented_events"
+  },
+  "pricing": {
+    "snapshots": [],
+    "physical_resource_scope": "observed_process_tree",
+    "logical_ledger_scope": "selected_instances",
+    "note": "Physical measurements never alter deterministic pricing."
+  },
+  "pagination": {
+    "cursor": null,
+    "next_cursor": null,
+    "total": "3",
+    "limit": 1000
+  }
+}

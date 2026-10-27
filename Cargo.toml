@@ -1,0 +1,17 @@
+[workspace]
+members = ["profiler/system"]
+resolver = "2"
+
+[workspace.package]
+version = "0.9.0"
+authors = ["Neutrinomic contributors"]
+edition = "2024"
+documentation = "https://github.com/Neutrinomic/ic-profiler"
+license = "MIT"
+
+[workspace.dependencies]
+libc = "0.2.158"
+serde = { version = "1.0.203", features = ["derive"] }
+serde_cbor = "0.11.2"
+serde_json = { version = "^1.0.107" }
+flate2 = "1.0.31"

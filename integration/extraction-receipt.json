@@ -1,0 +1,1185 @@
+{
+  "schema_version": 1,
+  "source_head": "49a94778d9aff90139cadc4f9c14b98b2aae42a4",
+  "source_snapshot_tree": "bf5aa231297a805eaa48525d9b908e7f92778113",
+  "upstream_commit": "ee8086a9773725fd1058832a9400297cf0990112",
+  "changed_files": 232,
+  "profiler_owned_files": [
+    "packages/pocket-ic/examples/system_profile_ledger.rs",
+    "packages/pocket-ic/examples/system_profile_overhead.rs",
+    "packages/pocket-ic/src/common/storage.rs",
+    "packages/pocket-ic/tests/memory_access_tracing.rs",
+    "packages/pocket-ic/tests/ram_storage.rs",
+    "packages/pocket-ic/tests/system_profiling.rs",
+    "profilingic.md",
+    "rs/cycles_account_manager/src/cycles_account_manager/system_profile.rs",
+    "rs/embedders/src/wasmtime_embedder/profiling.rs",
+    "rs/execution_environment/src/execution_environment/tests/runtime_costs.rs",
+    "rs/execution_environment/src/scheduler/round_profile.rs",
+    "rs/messaging/src/system_profile.rs",
+    "rs/pocket_ic_server/profiling/README.md",
+    "rs/pocket_ic_server/profiling/mod.rs",
+    "rs/pocket_ic_server/profiling/server/catalog_cli.rs",
+    "rs/pocket_ic_server/profiling/server/computation_catalog.rs",
+    "rs/pocket_ic_server/profiling/server/computation_catalog_notes.rs",
+    "rs/pocket_ic_server/profiling/server/instruction_charge_rules.rs",
+    "rs/pocket_ic_server/profiling/server/instruction_profiler_config.rs",
+    "rs/pocket_ic_server/profiling/server/memory_access_tracing.rs",
+    "rs/pocket_ic_server/profiling/server/memory_access_viewer.rs",
+    "rs/pocket_ic_server/profiling/server/memory_snapshot_api.rs",
+    "rs/pocket_ic_server/profiling/server/memory_snapshot_image.rs",
+    "rs/pocket_ic_server/profiling/server/memory_snapshots.rs",
+    "rs/pocket_ic_server/profiling/server/operations.rs",
+    "rs/pocket_ic_server/profiling/server/profiling_manual.rs",
+    "rs/pocket_ic_server/profiling/server/routes.rs",
+    "rs/pocket_ic_server/profiling/server/system_profile_api.rs",
+    "rs/pocket_ic_server/profiling/server/system_profile_cli.rs",
+    "rs/pocket_ic_server/profiling/server/system_profile_metrics.rs",
+    "rs/pocket_ic_server/profiling/server/system_profile_render.rs",
+    "rs/pocket_ic_server/profiling/system/BUILD.bazel",
+    "rs/pocket_ic_server/profiling/system/Cargo.toml",
+    "rs/pocket_ic_server/profiling/system/contract.json",
+    "rs/pocket_ic_server/profiling/system/fixtures/round_budget.json",
+    "rs/pocket_ic_server/profiling/system/fixtures/xnet_lifecycle.json",
+    "rs/pocket_ic_server/profiling/system/src/control.rs",
+    "rs/pocket_ic_server/profiling/system/src/flow.rs",
+    "rs/pocket_ic_server/profiling/system/src/host.rs",
+    "rs/pocket_ic_server/profiling/system/src/lib.rs",
+    "rs/pocket_ic_server/profiling/system/src/observer.rs",
+    "rs/pocket_ic_server/profiling/system/src/report.rs",
+    "rs/pocket_ic_server/profiling/system/src/retention.rs",
+    "rs/pocket_ic_server/profiling/system/src/rounds.rs",
+    "rs/pocket_ic_server/profiling/system/src/tests.rs",
+    "rs/pocket_ic_server/profiling/system/src/types.rs",
+    "rs/pocket_ic_server/profiling/system/src/wire.rs",
+    "rs/pocket_ic_server/profiling/viewer/README.md",
+    "rs/pocket_ic_server/profiling/viewer/agent_guide.md",
+    "rs/pocket_ic_server/profiling/viewer/design/README.md",
+    "rs/pocket_ic_server/profiling/viewer/design/reference-compute.png",
+    "rs/pocket_ic_server/profiling/viewer/design/reference-memory.png",
+    "rs/pocket_ic_server/profiling/viewer/memory_access_viewer.py",
+    "rs/pocket_ic_server/profiling/viewer/test_memory_access_viewer.py",
+    "rs/pocket_ic_server/profiling/viewer/test_system_workspace.cjs",
+    "rs/pocket_ic_server/profiling/viewer/test_viewer.cjs",
+    "rs/pocket_ic_server/profiling/viewer/test_workspace.cjs",
+    "rs/pocket_ic_server/profiling/viewer/viewer.html"
+  ],
+  "patch_groups": {
+    "0001-workspace-and-build.patch": [
+      "Cargo.lock",
+      "Cargo.toml",
+      "packages/pocket-ic/BUILD.bazel",
+      "packages/pocket-ic/Cargo.toml",
+      "rs/bitcoin/adapter/BUILD.bazel",
+      "rs/bitcoin/adapter/Cargo.toml",
+      "rs/canister_sandbox/BUILD.bazel",
+      "rs/canister_sandbox/Cargo.toml",
+      "rs/config/BUILD.bazel",
+      "rs/consensus/BUILD.bazel",
+      "rs/consensus/Cargo.toml",
+      "rs/consensus/certification/BUILD.bazel",
+      "rs/consensus/certification/Cargo.toml",
+      "rs/consensus/dkg/BUILD.bazel",
+      "rs/consensus/dkg/Cargo.toml",
+      "rs/consensus/idkg/BUILD.bazel",
+      "rs/consensus/idkg/Cargo.toml",
+      "rs/crypto/standalone-sig-verifier/BUILD.bazel",
+      "rs/crypto/standalone-sig-verifier/Cargo.toml",
+      "rs/cycles_account_manager/BUILD.bazel",
+      "rs/cycles_account_manager/Cargo.toml",
+      "rs/embedders/BUILD.bazel",
+      "rs/embedders/Cargo.toml",
+      "rs/execution_environment/BUILD.bazel",
+      "rs/execution_environment/Cargo.toml",
+      "rs/http_endpoints/public/BUILD.bazel",
+      "rs/http_endpoints/public/Cargo.toml",
+      "rs/http_endpoints/xnet/BUILD.bazel",
+      "rs/http_endpoints/xnet/Cargo.toml",
+      "rs/https_outcalls/adapter/BUILD.bazel",
+      "rs/https_outcalls/adapter/Cargo.toml",
+      "rs/https_outcalls/pricing/BUILD.bazel",
+      "rs/ingress_manager/BUILD.bazel",
+      "rs/ingress_manager/Cargo.toml",
+      "rs/interfaces/BUILD.bazel",
+      "rs/limits/BUILD.bazel",
+      "rs/memory_tracker/BUILD.bazel",
+      "rs/messaging/BUILD.bazel",
+      "rs/messaging/Cargo.toml",
+      "rs/p2p/consensus_manager/BUILD.bazel",
+      "rs/p2p/consensus_manager/Cargo.toml",
+      "rs/p2p/quic_transport/BUILD.bazel",
+      "rs/p2p/quic_transport/Cargo.toml",
+      "rs/pocket_ic_server/BUILD.bazel",
+      "rs/pocket_ic_server/Cargo.toml",
+      "rs/replicated_state/BUILD.bazel",
+      "rs/replicated_state/Cargo.toml",
+      "rs/state_machine_tests/BUILD.bazel",
+      "rs/state_machine_tests/Cargo.toml",
+      "rs/state_manager/BUILD.bazel",
+      "rs/state_manager/Cargo.toml",
+      "rs/types/types/BUILD.bazel",
+      "rs/validator/BUILD.bazel",
+      "rs/validator/Cargo.toml",
+      "rs/xnet/payload_builder/BUILD.bazel",
+      "rs/xnet/payload_builder/Cargo.toml"
+    ],
+    "0002-replica-runtime-hooks.patch": [
+      "rs/bitcoin/adapter/src/rpc_server.rs",
+      "rs/canister_sandbox/bin/test_controller.rs",
+      "rs/canister_sandbox/src/compiler_sandbox.rs",
+      "rs/canister_sandbox/src/dts.rs",
+      "rs/canister_sandbox/src/dts/tests.rs",
+      "rs/canister_sandbox/src/frame_decoder.rs",
+      "rs/canister_sandbox/src/process.rs",
+      "rs/canister_sandbox/src/protocol/ctlsvc.rs",
+      "rs/canister_sandbox/src/protocol/sbxsvc.rs",
+      "rs/canister_sandbox/src/protocol/structs.rs",
+      "rs/canister_sandbox/src/replica_controller/active_execution_state_registry.rs",
+      "rs/canister_sandbox/src/replica_controller/controller_service_impl.rs",
+      "rs/canister_sandbox/src/replica_controller/sandboxed_execution_controller.rs",
+      "rs/canister_sandbox/src/sandbox_manager.rs",
+      "rs/canister_sandbox/src/sandbox_server.rs",
+      "rs/canister_sandbox/src/transport.rs",
+      "rs/config/src/embedders.rs",
+      "rs/consensus/certification/src/certifier.rs",
+      "rs/consensus/dkg/src/lib.rs",
+      "rs/consensus/idkg/src/lib.rs",
+      "rs/consensus/src/consensus/block_maker.rs",
+      "rs/consensus/src/consensus/finalizer.rs",
+      "rs/consensus/src/consensus/notary.rs",
+      "rs/consensus/src/consensus/payload.rs",
+      "rs/consensus/src/consensus/random_beacon_maker.rs",
+      "rs/consensus/src/consensus/random_tape_maker.rs",
+      "rs/consensus/src/consensus/validator.rs",
+      "rs/crypto/standalone-sig-verifier/src/lib.rs",
+      "rs/cycles_account_manager/src/cycles_account_manager.rs",
+      "rs/cycles_account_manager/src/cycles_account_manager/tests.rs",
+      "rs/cycles_account_manager/src/lib.rs",
+      "rs/determinism_test/src/setup.rs",
+      "rs/embedders/fuzz/src/compile.rs",
+      "rs/embedders/fuzz/src/imports.rs",
+      "rs/embedders/src/compilation_cache.rs",
+      "rs/embedders/src/serialized_module.rs",
+      "rs/embedders/src/wasm_executor.rs",
+      "rs/embedders/src/wasm_utils.rs",
+      "rs/embedders/src/wasm_utils/instrumentation.rs",
+      "rs/embedders/src/wasm_utils/system_api_replacements.rs",
+      "rs/embedders/src/wasm_utils/validation.rs",
+      "rs/embedders/src/wasmtime_embedder.rs",
+      "rs/embedders/src/wasmtime_embedder/linker.rs",
+      "rs/embedders/src/wasmtime_embedder/signal_handler.rs",
+      "rs/embedders/src/wasmtime_embedder/system_api.rs",
+      "rs/embedders/src/wasmtime_embedder/system_api/sandbox_safe_system_state.rs",
+      "rs/embedders/src/wasmtime_embedder/system_api/stable_memory.rs",
+      "rs/embedders/src/wasmtime_embedder/tests.rs",
+      "rs/embedders/tests/instrumentation.rs",
+      "rs/embedders/tests/sandbox_safe_system_state.rs",
+      "rs/embedders/tests/system_api.rs",
+      "rs/embedders/tests/wasmtime_embedder.rs",
+      "rs/embedders/tests/wasmtime_random_memory_writes.rs",
+      "rs/execution_environment/src/canister_manager.rs",
+      "rs/execution_environment/src/canister_manager/tests.rs",
+      "rs/execution_environment/src/execution/call_or_task.rs",
+      "rs/execution_environment/src/execution/common.rs",
+      "rs/execution_environment/src/execution/install.rs",
+      "rs/execution_environment/src/execution/install_code.rs",
+      "rs/execution_environment/src/execution/response.rs",
+      "rs/execution_environment/src/execution/upgrade.rs",
+      "rs/execution_environment/src/execution_environment.rs",
+      "rs/execution_environment/src/execution_environment/tests.rs",
+      "rs/execution_environment/src/execution_environment/tests/canister_snapshots.rs",
+      "rs/execution_environment/src/hypervisor.rs",
+      "rs/execution_environment/src/lib.rs",
+      "rs/execution_environment/src/query_handler.rs",
+      "rs/execution_environment/src/query_handler/query_context.rs",
+      "rs/execution_environment/src/query_handler/query_scheduler/thread_pool.rs",
+      "rs/execution_environment/src/scheduler.rs",
+      "rs/http_endpoints/public/src/call.rs",
+      "rs/http_endpoints/xnet/src/lib.rs",
+      "rs/https_outcalls/adapter/src/rpc_server.rs",
+      "rs/ingress_manager/src/ingress_handler.rs",
+      "rs/ingress_manager/src/ingress_selector.rs",
+      "rs/interfaces/src/execution_environment.rs",
+      "rs/interfaces/src/execution_environment/heap.rs",
+      "rs/memory_tracker/src/deterministic.rs",
+      "rs/memory_tracker/src/lib.rs",
+      "rs/messaging/src/canister_http_spent.rs",
+      "rs/messaging/src/lib.rs",
+      "rs/messaging/src/message_routing.rs",
+      "rs/messaging/src/routing/demux.rs",
+      "rs/messaging/src/routing/stream_builder.rs",
+      "rs/messaging/src/routing/stream_handler.rs",
+      "rs/messaging/src/state_machine.rs",
+      "rs/messaging/src/state_machine/tests.rs",
+      "rs/p2p/consensus_manager/src/receiver.rs",
+      "rs/p2p/consensus_manager/src/sender.rs",
+      "rs/p2p/quic_transport/src/connection_handle.rs",
+      "rs/p2p/quic_transport/src/request_handler.rs",
+      "rs/replay/src/player.rs",
+      "rs/replica/src/setup_ic_stack.rs",
+      "rs/replicated_state/src/canister_state/execution_state.rs",
+      "rs/replicated_state/src/canister_state/system_state.rs",
+      "rs/state_machine_tests/src/lib.rs",
+      "rs/state_machine_tests/src/tests.rs",
+      "rs/state_manager/src/checkpoint.rs",
+      "rs/state_manager/src/lib.rs",
+      "rs/state_manager/src/tip.rs",
+      "rs/test_utilities/embedders/src/lib.rs",
+      "rs/test_utilities/execution_environment/src/lib.rs",
+      "rs/validator/src/ingress_validation.rs",
+      "rs/xnet/payload_builder/src/lib.rs"
+    ],
+    "0003-pocketic-client-and-server.patch": [
+      "packages/pocket-ic/CHANGELOG.md",
+      "packages/pocket-ic/HOWTO.md",
+      "packages/pocket-ic/README.md",
+      "packages/pocket-ic/src/common/mod.rs",
+      "packages/pocket-ic/src/common/rest.rs",
+      "packages/pocket-ic/src/lib.rs",
+      "packages/pocket-ic/src/nonblocking.rs",
+      "packages/pocket-ic/tests/tests.rs",
+      "rs/pocket_ic_server/CHANGELOG.md",
+      "rs/pocket_ic_server/src/lib.rs",
+      "rs/pocket_ic_server/src/main.rs",
+      "rs/pocket_ic_server/src/pocket_ic.rs",
+      "rs/pocket_ic_server/src/state_api/routes.rs",
+      "rs/pocket_ic_server/src/state_api/state.rs"
+    ]
+  },
+  "file_fingerprints": {
+    "Cargo.lock": {
+      "git_mode": "100644",
+      "git_blob_sha1": "1a6cc433b09b84ef21e1d3dc35e0d35fd84445f2"
+    },
+    "Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "ab16a0867636c14007fb70fa1be02a8e32aa235d"
+    },
+    "packages/pocket-ic/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "cccbc11126af97017450572aa1a544cf6bceb3cd"
+    },
+    "packages/pocket-ic/CHANGELOG.md": {
+      "git_mode": "100644",
+      "git_blob_sha1": "c3357aeacf75a0719ac654f42a001de02ba14d6a"
+    },
+    "packages/pocket-ic/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "05e6509242a9e5d314a10ee9a0ba4349d30e4ae0"
+    },
+    "packages/pocket-ic/HOWTO.md": {
+      "git_mode": "100644",
+      "git_blob_sha1": "03296cd184b34417b9e2c73738f2d902183ac741"
+    },
+    "packages/pocket-ic/README.md": {
+      "git_mode": "100644",
+      "git_blob_sha1": "ecfa6b9374c1ff615c6f676bc285cd521c65b067"
+    },
+    "packages/pocket-ic/examples/system_profile_ledger.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "505f9b40b1064681c56350b681ad75be407c5b1c"
+    },
+    "packages/pocket-ic/examples/system_profile_overhead.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "8dba01be9c7480e7bd92356aedeae7a84f91f205"
+    },
+    "packages/pocket-ic/src/common/mod.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "52ebc80442c4a0bceb6f0e4f1d65cbead8548615"
+    },
+    "packages/pocket-ic/src/common/rest.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "e24d4a28fe2f0ff688c8f7bc91c8b0aa8d2f8370"
+    },
+    "packages/pocket-ic/src/common/storage.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "de48640896a55f450947755fdaeaea220a958d0a"
+    },
+    "packages/pocket-ic/src/lib.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "9f70ab6b042a00b3214b622cb3131bafb9601785"
+    },
+    "packages/pocket-ic/src/nonblocking.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "c381c58cc573b6f18b05a2c0858d3479eb1053cb"
+    },
+    "packages/pocket-ic/tests/memory_access_tracing.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "20b5ae133db4d89e96993019fbba9b11d1980db4"
+    },
+    "packages/pocket-ic/tests/ram_storage.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "f2abe4502e7aa2af2970b90e858fbac5aafec969"
+    },
+    "packages/pocket-ic/tests/system_profiling.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "b7f796f5a809b1ca43d2aa4a7684cf8660344d8f"
+    },
+    "packages/pocket-ic/tests/tests.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "1c13383c19c72e04fbe48e97e692c6aa5ea42d22"
+    },
+    "profilingic.md": {
+      "git_mode": "100644",
+      "git_blob_sha1": "7d5bcea7f43e4bcec49292a8a99dcb51a42a4b69"
+    },
+    "rs/bitcoin/adapter/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "184805a137a431b32db153679c1d9c86e1594873"
+    },
+    "rs/bitcoin/adapter/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "5d3eebaf8b2225adb3e0e495f5d697eaee820aba"
+    },
+    "rs/bitcoin/adapter/src/rpc_server.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "bdc0b4fda411ab9ad10570b7c8d525ddef5647be"
+    },
+    "rs/canister_sandbox/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "457c3f68b8f734358ca40137361d2f6c1e7a4752"
+    },
+    "rs/canister_sandbox/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "11290c82de9282ae26af39aa797f951e8dec141c"
+    },
+    "rs/canister_sandbox/bin/test_controller.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "5910d7e4f74b3ebe92e0ef9870083715f9a80f47"
+    },
+    "rs/canister_sandbox/src/compiler_sandbox.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "e6f65d6dfef7d21a7395801b1e7e016d3bd7a5a8"
+    },
+    "rs/canister_sandbox/src/dts.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "cb83edf1070a5aa2fad2217adeb099f5834a6048"
+    },
+    "rs/canister_sandbox/src/dts/tests.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "80525cb19a97389219e3081db4d66ce7cea12a1f"
+    },
+    "rs/canister_sandbox/src/frame_decoder.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "701836051a0b884885ae051a972bfa53e0f10bac"
+    },
+    "rs/canister_sandbox/src/process.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "9729adc189d30172e67d82377675d31cc0bea736"
+    },
+    "rs/canister_sandbox/src/protocol/ctlsvc.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "4a319f1611fa7f43f0b6300f64fd826860b88f17"
+    },
+    "rs/canister_sandbox/src/protocol/sbxsvc.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "3bb19e6c072ae2ad4ca11732990b3c980c387835"
+    },
+    "rs/canister_sandbox/src/protocol/structs.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "0c765a2cbaee6373c388e5f9f83dfb7a25bb041a"
+    },
+    "rs/canister_sandbox/src/replica_controller/active_execution_state_registry.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "628e8207325f9bf932c19191a87545a9df3cf4e3"
+    },
+    "rs/canister_sandbox/src/replica_controller/controller_service_impl.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "edd481162ae69d543130c1a9391c7298ee88d728"
+    },
+    "rs/canister_sandbox/src/replica_controller/sandboxed_execution_controller.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "f27580eff3c7aba5179c192c01c0b8f719359977"
+    },
+    "rs/canister_sandbox/src/sandbox_manager.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "1b0da46cc75c0938968328c494390b06b3e8eb7a"
+    },
+    "rs/canister_sandbox/src/sandbox_server.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "65548bc2274322b1ca962674b3761dbd7469406e"
+    },
+    "rs/canister_sandbox/src/transport.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "f9b27eef54ee1740e7b1eacc7d2fcb13b550c799"
+    },
+    "rs/config/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "dac1a751d849590e59c56f6abaf151db64abfc78"
+    },
+    "rs/config/src/embedders.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "ed9427c50dc1231dc2b4c676cd51bfb27bd14a67"
+    },
+    "rs/consensus/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "7e32b31b3c1c9b6cf11bbe54ec6e036343e15f24"
+    },
+    "rs/consensus/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "e5735520aebb0cfea94963eaccebcc88ffa84f81"
+    },
+    "rs/consensus/certification/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "0d36b47d74a7445dd46c5f47c808c182112e95df"
+    },
+    "rs/consensus/certification/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "80f427e9ddb0b7390310099c8d956bcbf69e792a"
+    },
+    "rs/consensus/certification/src/certifier.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "8490619e164ec6e53794d485e35936e238a2a6e2"
+    },
+    "rs/consensus/dkg/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "a687b96d939388b64735f5d0e93ca352344dbafc"
+    },
+    "rs/consensus/dkg/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "f0d55142226d8156537d0108f61f5aa9ba6fcac7"
+    },
+    "rs/consensus/dkg/src/lib.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "9c3f33c60eaad58e36acb983b592163aade1b40d"
+    },
+    "rs/consensus/idkg/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "0af6ad17ec2f98a1be96848b873921fc49827fb4"
+    },
+    "rs/consensus/idkg/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "9829e4830abc334beac069054ea30599fbbe2a86"
+    },
+    "rs/consensus/idkg/src/lib.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "eafa770ef8f5619eb32bf370a695a26dd10f2e46"
+    },
+    "rs/consensus/src/consensus/block_maker.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "213f6fc55cd4e709abbf4ed3e09533307572510e"
+    },
+    "rs/consensus/src/consensus/finalizer.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "48b1dfc9f516babb1ebc62b4e79f6968f0cff2a9"
+    },
+    "rs/consensus/src/consensus/notary.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "3e9d4f618619b1dfee867286afc1b2ad3c0053cb"
+    },
+    "rs/consensus/src/consensus/payload.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "9814b0a9d2dfe58c388dc1aa4ce62b80f3335d6a"
+    },
+    "rs/consensus/src/consensus/random_beacon_maker.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "4d7c678f480d9e1d425efc2fe315d547ae473220"
+    },
+    "rs/consensus/src/consensus/random_tape_maker.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "2822adc7febabe1dde06c7f9a3e8675273747d4e"
+    },
+    "rs/consensus/src/consensus/validator.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "3672aef4a0967f43d371ecf4b58538d49b6db9a3"
+    },
+    "rs/crypto/standalone-sig-verifier/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "42fddbb7310901b16ed592a21259a70cb822e1b8"
+    },
+    "rs/crypto/standalone-sig-verifier/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "de40fcb60bfd1b80d7af63e9d95acc864d64d54c"
+    },
+    "rs/crypto/standalone-sig-verifier/src/lib.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "fa5446ae1bf299ce3cb782a62fc0f588fc174e7b"
+    },
+    "rs/cycles_account_manager/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "e637b8fea1673244fcb14d16a68944452069d0b9"
+    },
+    "rs/cycles_account_manager/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "1ada53be847c36263e82b4b33b470863b101ddb4"
+    },
+    "rs/cycles_account_manager/src/cycles_account_manager.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "170bebdfdee4a9448c3eda61a2754d2964836e66"
+    },
+    "rs/cycles_account_manager/src/cycles_account_manager/system_profile.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "c56d7fba2db27b6bbd382065d5d457ebb6579e56"
+    },
+    "rs/cycles_account_manager/src/cycles_account_manager/tests.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "ccdc18a8b5e40232071dfa03bfcb9770021b3471"
+    },
+    "rs/cycles_account_manager/src/lib.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "c69f9da47c809dad240cec3f95b6ba6c02eaf900"
+    },
+    "rs/determinism_test/src/setup.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "e31c82dbf5f830b55878398ad6cb918a94de1fcd"
+    },
+    "rs/embedders/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "495292304e893b34972771a3d563979f408273fb"
+    },
+    "rs/embedders/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "637bd73eeccc045c4d00eae65a9ca6925b68cd39"
+    },
+    "rs/embedders/fuzz/src/compile.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "027f815b279c9f2e06bb3c5fe3eea8123293a75e"
+    },
+    "rs/embedders/fuzz/src/imports.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "57c0aa21e7453aa57455175172c4e2c324c14599"
+    },
+    "rs/embedders/src/compilation_cache.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "49fdd75681d02cbf9ca0da72f29356793aab04f6"
+    },
+    "rs/embedders/src/serialized_module.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "a0d0c5ad2f71b5b7955c3592bbf317c19da77bc9"
+    },
+    "rs/embedders/src/wasm_executor.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "ee759a990e5220cd23cc0490b8c6438cd12f9e45"
+    },
+    "rs/embedders/src/wasm_utils.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "152ae9d64d6725159b49a2c3ee6b28a0fc5b38e3"
+    },
+    "rs/embedders/src/wasm_utils/instrumentation.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "321ec865cba75759f5096a188c1445d99fddc449"
+    },
+    "rs/embedders/src/wasm_utils/system_api_replacements.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "2714c35e2d6e878c068f5245c4c185f1423a6179"
+    },
+    "rs/embedders/src/wasm_utils/validation.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "4a3ed6c95781b10ec1e74996e43e51c8a8ff98e6"
+    },
+    "rs/embedders/src/wasmtime_embedder.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "fe4484f640460af8abb332f33ee16450184b2ea8"
+    },
+    "rs/embedders/src/wasmtime_embedder/linker.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "66ac0605b24940fb5287ad47b2c371a189b1a171"
+    },
+    "rs/embedders/src/wasmtime_embedder/profiling.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "374bd84c45b048f5f563872abbf266ac60fe5305"
+    },
+    "rs/embedders/src/wasmtime_embedder/signal_handler.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "0903b27ea4dda44abc5f208152c3b800bddb11b6"
+    },
+    "rs/embedders/src/wasmtime_embedder/system_api.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "b7bf3cabd4751f34788e3077ab36c4f3b5860516"
+    },
+    "rs/embedders/src/wasmtime_embedder/system_api/sandbox_safe_system_state.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "91040ef4efc02b95759429d3c6fe399da403ddb3"
+    },
+    "rs/embedders/src/wasmtime_embedder/system_api/stable_memory.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "5e4ae0c6157a29267340745083b683f06911cf75"
+    },
+    "rs/embedders/src/wasmtime_embedder/tests.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "5e487b7daad8117097927a00498e82e96dfe2a59"
+    },
+    "rs/embedders/tests/instrumentation.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "94c19e056ee933c464459081a9f6202e81351397"
+    },
+    "rs/embedders/tests/sandbox_safe_system_state.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "3e0e58e121ad0eaf262ff1defebf5bdf5c0f422c"
+    },
+    "rs/embedders/tests/system_api.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "c633d174aca11b8f6ad7a774cebb35e552a73d38"
+    },
+    "rs/embedders/tests/wasmtime_embedder.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "a158f049a2d04dfb984e76490f0319294210876c"
+    },
+    "rs/embedders/tests/wasmtime_random_memory_writes.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "4bb3a9c05b85e18d350e07a56db4628af136f98a"
+    },
+    "rs/execution_environment/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "10963fad3648d85620025b475ff0efab2e655a94"
+    },
+    "rs/execution_environment/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "9155900e7aade73564e76e36b1db1d1a31522a64"
+    },
+    "rs/execution_environment/src/canister_manager.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "3da72606df5f3528cda06cdc180472e4c569fcd8"
+    },
+    "rs/execution_environment/src/canister_manager/tests.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "f5692014a2940fbdae066f32a4e28b6d2adbd2b7"
+    },
+    "rs/execution_environment/src/execution/call_or_task.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "47593367dff2c4662dec783a09097dd4a695c65f"
+    },
+    "rs/execution_environment/src/execution/common.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "01261d0df3872dfb2188e696b11c6656919fcf5b"
+    },
+    "rs/execution_environment/src/execution/install.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "6228507ba687108dc444ea7b9d46c284b79b20c3"
+    },
+    "rs/execution_environment/src/execution/install_code.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "b1cc6aa36d4129ac94c438fe1c299e32ea4d7a3d"
+    },
+    "rs/execution_environment/src/execution/response.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "b8095393dd77c2e2d10fd8e4166d3c1d8e397be7"
+    },
+    "rs/execution_environment/src/execution/upgrade.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "12018b6afd656b1094b8db8bed9d64888fa7fa3b"
+    },
+    "rs/execution_environment/src/execution_environment.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "3538ffa3c10a546c5131b1de8bb129ecd1244bcb"
+    },
+    "rs/execution_environment/src/execution_environment/tests.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "dcaffce3d1c5ac1384290c36fc40192ef828ea32"
+    },
+    "rs/execution_environment/src/execution_environment/tests/canister_snapshots.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "c8a96574c6feee5f6d396e61d87a1fcac779f3d7"
+    },
+    "rs/execution_environment/src/execution_environment/tests/runtime_costs.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "1f2a5714172756e3e7f4292544f77d1ceede9c88"
+    },
+    "rs/execution_environment/src/hypervisor.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "4d1b64c7630167a2b13e4d49c74aed0a24e4c78d"
+    },
+    "rs/execution_environment/src/lib.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "67cb675601eed72564958847bfa11a9e37b3a787"
+    },
+    "rs/execution_environment/src/query_handler.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "ac000a3da42e2331b5afd9ca7b11649844fc3717"
+    },
+    "rs/execution_environment/src/query_handler/query_context.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "5a87e949727b81430e0f7e274a11ed5bca9bf36e"
+    },
+    "rs/execution_environment/src/query_handler/query_scheduler/thread_pool.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "1013780433d43a63a01892ebb82a84d00ce9733c"
+    },
+    "rs/execution_environment/src/scheduler.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "538e61b670f70c901c5f1410c90c47b0d972c668"
+    },
+    "rs/execution_environment/src/scheduler/round_profile.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "c0cf444c3bc0114741bb15ac79b926fc9d5e2365"
+    },
+    "rs/http_endpoints/public/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "bc68c28f02e2ac7838138431457465a322c0374e"
+    },
+    "rs/http_endpoints/public/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "7aca82b564e811aa41a925e9ceedb0ce10f21e89"
+    },
+    "rs/http_endpoints/public/src/call.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "aa632e22d6963db89ad23609b214ab5acb6536e9"
+    },
+    "rs/http_endpoints/xnet/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "44faa242a4ec003f36917be0232bbbd94d4d2885"
+    },
+    "rs/http_endpoints/xnet/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "42f04f1cfa5a64bc82b3d3e617a6e21993526af1"
+    },
+    "rs/http_endpoints/xnet/src/lib.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "7c8cbd18a6329cd39e7b3e28380237d5e5cc81a1"
+    },
+    "rs/https_outcalls/adapter/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "785e0fbaa5de64ffb65a1c5c3a25574dddca4482"
+    },
+    "rs/https_outcalls/adapter/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "8325708a5cafb32d91ad656c21bbfd6c86d4bf42"
+    },
+    "rs/https_outcalls/adapter/src/rpc_server.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "b164267edb9647ea8f6b874cdd6b68ef822121e6"
+    },
+    "rs/https_outcalls/pricing/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "bc848f61ef5b6c47b42f95c34cf8789a047ba706"
+    },
+    "rs/ingress_manager/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "6a1bc38a1b835141bf8b16a14db35f165631ac45"
+    },
+    "rs/ingress_manager/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "54b53e2ddd2804a00328e2c7d1f80cfbb75f3ccd"
+    },
+    "rs/ingress_manager/src/ingress_handler.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "db0169f81d82c831078bbfeb05543a9219868aaf"
+    },
+    "rs/ingress_manager/src/ingress_selector.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "178a10a511ac5997cf67aea51b6edd53a8cf5217"
+    },
+    "rs/interfaces/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "5d5baec1beaa405a9ae67beca966c0b7670f2b37"
+    },
+    "rs/interfaces/src/execution_environment.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "117ae05238386b77738087981cb698901330f86a"
+    },
+    "rs/interfaces/src/execution_environment/heap.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "45645a9f6804e351cbc654918b65bcf537432e89"
+    },
+    "rs/limits/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "1e14e53cc4a38cc0daef6b999ecba97fb73f68b0"
+    },
+    "rs/memory_tracker/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "58238cdcd32e2b16e03f352a6779ff24bb7da1a6"
+    },
+    "rs/memory_tracker/src/deterministic.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "534f0b0e5b632d8bc3612e178d72f58a6984e999"
+    },
+    "rs/memory_tracker/src/lib.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "08f59bf9342611cebd6170ea6d5c5a6b16668cb1"
+    },
+    "rs/messaging/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "17245c9de5bbcf222e8a9616a24d365e75665a9e"
+    },
+    "rs/messaging/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "58e3f32ff06758e8e35a204c1cb6b7af51d67459"
+    },
+    "rs/messaging/src/canister_http_spent.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "53afdd91c1a00648ce5109c2442691f32487043b"
+    },
+    "rs/messaging/src/lib.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "849a34cbfb6d33a11e568d23a73c9f08f3d6a87f"
+    },
+    "rs/messaging/src/message_routing.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "e1cb4dcffb8571ce7ac9c4cceda5c3647340d0c7"
+    },
+    "rs/messaging/src/routing/demux.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "e86d1d92a3d5918d8e48afc1c18c483da685d10e"
+    },
+    "rs/messaging/src/routing/stream_builder.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "41a661cfd87168b862e4f5d81a0c7103f0c51399"
+    },
+    "rs/messaging/src/routing/stream_handler.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "d882c99574cfc1c95f6a8199c3eed3a3b643950f"
+    },
+    "rs/messaging/src/state_machine.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "de90373acf7d52a339b26f4b788ab904059e3afc"
+    },
+    "rs/messaging/src/state_machine/tests.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "fad6cff67faccc497bff98ec46cd88045764fe01"
+    },
+    "rs/messaging/src/system_profile.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "8e89b054f8705cdba5d08893031666a383855589"
+    },
+    "rs/p2p/consensus_manager/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "9954315c6cb7e23d582b3e741250f03c358f33e0"
+    },
+    "rs/p2p/consensus_manager/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "5295d224656891e3977365a53f31a1ad9957cde2"
+    },
+    "rs/p2p/consensus_manager/src/receiver.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "ddce24241294360927a3c97c6ab50df70f528713"
+    },
+    "rs/p2p/consensus_manager/src/sender.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "ad205e10c09fce36d16151108546c92678953618"
+    },
+    "rs/p2p/quic_transport/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "e29d5f1c58f71a3070487ec1b2593f5e04552898"
+    },
+    "rs/p2p/quic_transport/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "1f211d035114e055a0870b5f77850b84fde049f9"
+    },
+    "rs/p2p/quic_transport/src/connection_handle.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "5091582fbc59280c5bb088aa86cf0f6fc157d401"
+    },
+    "rs/p2p/quic_transport/src/request_handler.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "39464ee60daccd0069d6f6eee25315d42e69fcd6"
+    },
+    "rs/pocket_ic_server/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "cb50b6ac44bab4c5a5049db9d3bc4d317d8410a4"
+    },
+    "rs/pocket_ic_server/CHANGELOG.md": {
+      "git_mode": "100644",
+      "git_blob_sha1": "1c43db04aa5ad27c344a70b742f2e1ed3722ca70"
+    },
+    "rs/pocket_ic_server/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "f270f79a3917717193cd2fe00ea7df98f1145ccd"
+    },
+    "rs/pocket_ic_server/profiling/README.md": {
+      "git_mode": "100644",
+      "git_blob_sha1": "541329f20f06aeae0dade23209c097ed10711a75"
+    },
+    "rs/pocket_ic_server/profiling/mod.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "78c30d9722359043043c0383f9a0b53e72e4704c"
+    },
+    "rs/pocket_ic_server/profiling/server/catalog_cli.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "b8c0fc4a6c0b283d1b0719289741a204450136fc"
+    },
+    "rs/pocket_ic_server/profiling/server/computation_catalog.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "ec5b48d24449e971c330014893ad23d57e63fc4e"
+    },
+    "rs/pocket_ic_server/profiling/server/computation_catalog_notes.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "23cbc125a1bb8f2b4d73ee4b76e6acf5618d01a7"
+    },
+    "rs/pocket_ic_server/profiling/server/instruction_charge_rules.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "fb1fe4993c7f7efabc6c47882f4badbde6b941a3"
+    },
+    "rs/pocket_ic_server/profiling/server/instruction_profiler_config.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "9a0e93c6f152957f5a3e3c012f4b74261424ec7d"
+    },
+    "rs/pocket_ic_server/profiling/server/memory_access_tracing.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "0044b6609053438d4fd0f9590fb57a346ab5d0a7"
+    },
+    "rs/pocket_ic_server/profiling/server/memory_access_viewer.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "8c32c62dd357d5a18c70f997152a558e3e26344c"
+    },
+    "rs/pocket_ic_server/profiling/server/memory_snapshot_api.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "da06451e25f2081d03d3d0fe804b8ceab2e63b32"
+    },
+    "rs/pocket_ic_server/profiling/server/memory_snapshot_image.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "7867a5ea84b4057120ec3c86d00859f6397d29a1"
+    },
+    "rs/pocket_ic_server/profiling/server/memory_snapshots.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "428f8100a2ccd1c7cfe410144af762335074bf7a"
+    },
+    "rs/pocket_ic_server/profiling/server/operations.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "3813ce1fe824ceab626c40b06e85c34676d7a618"
+    },
+    "rs/pocket_ic_server/profiling/server/profiling_manual.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "ce6ca188dc5528631030a82ba83ca56a7f5c408a"
+    },
+    "rs/pocket_ic_server/profiling/server/routes.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "146b07c4b66bdb492054ac46d3a87a20cf062db5"
+    },
+    "rs/pocket_ic_server/profiling/server/system_profile_api.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "238918b6bbc82f59ab696aac0a579041950f3dae"
+    },
+    "rs/pocket_ic_server/profiling/server/system_profile_cli.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "2c23e46c9c7f2c04c0862e8d64e4f71d9a8ec89d"
+    },
+    "rs/pocket_ic_server/profiling/server/system_profile_metrics.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "7c5ae27e4a9e9dfef439a116f4ccbe88a85019fc"
+    },
+    "rs/pocket_ic_server/profiling/server/system_profile_render.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "8ba23e2c01fc803dd44d414da89b34bf338926e0"
+    },
+    "rs/pocket_ic_server/profiling/system/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "64526f9a2e5eeeb5f0801442e767943b61c43e52"
+    },
+    "rs/pocket_ic_server/profiling/system/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "e3182d2aeb77864d7c957060673e9a4e824c17d0"
+    },
+    "rs/pocket_ic_server/profiling/system/contract.json": {
+      "git_mode": "100644",
+      "git_blob_sha1": "9d95a781abd0f9d46d1f42808f0f0e7011b8bb74"
+    },
+    "rs/pocket_ic_server/profiling/system/fixtures/round_budget.json": {
+      "git_mode": "100644",
+      "git_blob_sha1": "45304eeb85da90370dec683a5aa0d59a6671dc77"
+    },
+    "rs/pocket_ic_server/profiling/system/fixtures/xnet_lifecycle.json": {
+      "git_mode": "100644",
+      "git_blob_sha1": "71ddfc11e0eefc16cadd2877db79bedbf5f21ccd"
+    },
+    "rs/pocket_ic_server/profiling/system/src/control.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "99ecbe3a172a3a1352ab03e0db3e31f94c5991c3"
+    },
+    "rs/pocket_ic_server/profiling/system/src/flow.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "d80ed456338081acb3e3cde54e248e1a8d9119c8"
+    },
+    "rs/pocket_ic_server/profiling/system/src/host.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "6b803491f83351bcef4c8ced278b5ea6b8930970"
+    },
+    "rs/pocket_ic_server/profiling/system/src/lib.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "38073aad60c8dcd5acddf7379bdf3b59745679b9"
+    },
+    "rs/pocket_ic_server/profiling/system/src/observer.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "97033c006a16e34c28e9145b0f7db089fadf7e94"
+    },
+    "rs/pocket_ic_server/profiling/system/src/report.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "50b6835d8e8857a17ec27ae06ee20f4fffa23db9"
+    },
+    "rs/pocket_ic_server/profiling/system/src/retention.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "9948ebd425b78c17763428399e15df7201972be3"
+    },
+    "rs/pocket_ic_server/profiling/system/src/rounds.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "1787ad45bcacc828e23aac22dacacd56a7885d55"
+    },
+    "rs/pocket_ic_server/profiling/system/src/tests.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "ef6731bfa2ef49917793954f0d9b76f0e6267873"
+    },
+    "rs/pocket_ic_server/profiling/system/src/types.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "e47870a55ce4d531ad0faf7f3cae67b93bf2daa4"
+    },
+    "rs/pocket_ic_server/profiling/system/src/wire.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "a7efb9536d021dabd9ae2a6afd9bc8671f32e4bc"
+    },
+    "rs/pocket_ic_server/profiling/viewer/README.md": {
+      "git_mode": "100644",
+      "git_blob_sha1": "ce11611d050112fd9077d3d1b312fc8558a69592"
+    },
+    "rs/pocket_ic_server/profiling/viewer/agent_guide.md": {
+      "git_mode": "100644",
+      "git_blob_sha1": "943011946dfba9f1330a60f34beb0662e42bf972"
+    },
+    "rs/pocket_ic_server/profiling/viewer/design/README.md": {
+      "git_mode": "100644",
+      "git_blob_sha1": "72bcaf56536c359186c82a837680de5b32b734ec"
+    },
+    "rs/pocket_ic_server/profiling/viewer/design/reference-compute.png": {
+      "git_mode": "100644",
+      "git_blob_sha1": "2a991939fcbd3cf32d6e394ebdd4a3a38a0a521b"
+    },
+    "rs/pocket_ic_server/profiling/viewer/design/reference-memory.png": {
+      "git_mode": "100644",
+      "git_blob_sha1": "e8441a81274494f15dad630c4a36351334f595fc"
+    },
+    "rs/pocket_ic_server/profiling/viewer/memory_access_viewer.py": {
+      "git_mode": "100755",
+      "git_blob_sha1": "1818fd22e1647b4df0f1465338c4e23d591cf778"
+    },
+    "rs/pocket_ic_server/profiling/viewer/test_memory_access_viewer.py": {
+      "git_mode": "100644",
+      "git_blob_sha1": "f714a6daa599b7b035960e28a0e79b922f9d8c5e"
+    },
+    "rs/pocket_ic_server/profiling/viewer/test_system_workspace.cjs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "6b53ce1a0cdd00508f931e0a8cb7e11646a85f85"
+    },
+    "rs/pocket_ic_server/profiling/viewer/test_viewer.cjs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "eb5b5538636a09a6488d7948ce2e5a227aaf6bc4"
+    },
+    "rs/pocket_ic_server/profiling/viewer/test_workspace.cjs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "9627686258c442087da1ab2c92cc77c0eb0560c4"
+    },
+    "rs/pocket_ic_server/profiling/viewer/viewer.html": {
+      "git_mode": "100644",
+      "git_blob_sha1": "14c89eb26bb4b443e55c97845889ec54aa9cdefe"
+    },
+    "rs/pocket_ic_server/src/lib.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "e1e520aa8c4ae3baf6c9e3f5b133aa5510f16e77"
+    },
+    "rs/pocket_ic_server/src/main.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "81029be867c095f60584ba74c46f3cdcf0e3023e"
+    },
+    "rs/pocket_ic_server/src/pocket_ic.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "8bd7a600584f220ec80712c2b9118db2bd4cc4a9"
+    },
+    "rs/pocket_ic_server/src/state_api/routes.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "f872c54e99d31109575bfad55da429819c8a60f6"
+    },
+    "rs/pocket_ic_server/src/state_api/state.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "79aff62ffbb407f30fb79b35ac236c9238140e99"
+    },
+    "rs/replay/src/player.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "8ae48c9bbec40d88bf8704b04ed79a0d55150c87"
+    },
+    "rs/replica/src/setup_ic_stack.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "74f10f87fc0e1f7df18261dfa0ff60664e5782b2"
+    },
+    "rs/replicated_state/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "80d9e43ad158a99af6713d53ee4253656c1cda49"
+    },
+    "rs/replicated_state/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "ae0797c83f20fd98fff95c596c3783026534c50e"
+    },
+    "rs/replicated_state/src/canister_state/execution_state.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "3730940ad594b99eeea0e4b9704fa5e6d45f2e9d"
+    },
+    "rs/replicated_state/src/canister_state/system_state.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "54d4dba2a22b4a37e3ce7c7a7b13d1bc300ac981"
+    },
+    "rs/state_machine_tests/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "0f444bf933fb7f1f979df38b0d02e07f9e9cc030"
+    },
+    "rs/state_machine_tests/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "f79ec02b0e2d478c70463e20bcb65a246f4ef1cd"
+    },
+    "rs/state_machine_tests/src/lib.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "292273903e15b57ecc9ff54d3d2a350b5c26210d"
+    },
+    "rs/state_machine_tests/src/tests.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "1f90ca4318d768264f36b5b56a5671cae72f4aac"
+    },
+    "rs/state_manager/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "e7956e4916ae6ec9888c0d8bf52184eb23a59d05"
+    },
+    "rs/state_manager/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "c9c65087384631b2bc7bd3e22f9ad04404c8cb94"
+    },
+    "rs/state_manager/src/checkpoint.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "e37b38f78ae3202f6d60a662463bfa99533de6a7"
+    },
+    "rs/state_manager/src/lib.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "ccfc0d9ee9fdf33ea1999225d806eb84b8d47178"
+    },
+    "rs/state_manager/src/tip.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "c8b3f1948624a73d4cd0d93e29fdd17b13f50131"
+    },
+    "rs/test_utilities/embedders/src/lib.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "34d074a5767779b5d80426903db7395138c8af7b"
+    },
+    "rs/test_utilities/execution_environment/src/lib.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "a55a7230c18b25ae43e28b2e8e65d26d57a11995"
+    },
+    "rs/types/types/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "e5b41661dabca267580a769cb5e37fc96ab051f0"
+    },
+    "rs/validator/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "ed7af96e8f2c74d6c4b2aec01c80e6348e631def"
+    },
+    "rs/validator/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "fa2b4baedd051bfad27270a3bceebe525f9cee82"
+    },
+    "rs/validator/src/ingress_validation.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "51f59cf66ecfe250aa36b62c3635b5905b158da4"
+    },
+    "rs/xnet/payload_builder/BUILD.bazel": {
+      "git_mode": "100644",
+      "git_blob_sha1": "264fecec53a3bd8def144a48ae10d35a3218d56c"
+    },
+    "rs/xnet/payload_builder/Cargo.toml": {
+      "git_mode": "100644",
+      "git_blob_sha1": "1da53fbd2ab3d33b389c9f3d2f0b4b785a371cfd"
+    },
+    "rs/xnet/payload_builder/src/lib.rs": {
+      "git_mode": "100644",
+      "git_blob_sha1": "4fbd88a9961073048332ad555abd6d00cc20afd6"
+    }
+  },
+  "excluded_unrelated_paths": [
+    "security.md",
+    "tla.md"
+  ],
+  "complete_snapshot_patch_sha256": "2a8e9a211c9f2c2b0df3e78f97a6108b26a825e060d1f74e46a0517c08894a37",
+  "archive_location_local_only": "/srv/shared/demo/ic-profiler-migration-20261027/complete-tree.tar.gz"
+}

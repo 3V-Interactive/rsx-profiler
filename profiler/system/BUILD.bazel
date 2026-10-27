@@ -1,0 +1,30 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+package(default_visibility = ["//visibility:public"])
+
+rust_library(
+    name = "system_profiler",
+    srcs = glob(["src/**/*.rs"]),
+    compile_data = glob(["fixtures/*.json"]),
+    crate_name = "ic_system_profiler",
+    deps = [
+        "@crate_index//:flate2",
+        "@crate_index//:libc",
+        "@crate_index//:serde",
+        "@crate_index//:serde_cbor",
+        "@crate_index//:serde_json",
+    ],
+)
+
+rust_test(
+    name = "system_profiler_test",
+    crate = ":system_profiler",
+    compile_data = glob(["fixtures/*.json"]),
+    deps = [
+        "@crate_index//:flate2",
+        "@crate_index//:libc",
+        "@crate_index//:serde",
+        "@crate_index//:serde_cbor",
+        "@crate_index//:serde_json",
+    ],
+)

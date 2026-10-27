@@ -1,0 +1,39 @@
+IC Profiler
+Copyright © 2026 Neutrinomic contributors
+
+Original IC Profiler contributions are licensed under the MIT License in
+LICENSE. This grant applies to rights held by the project's contributors;
+it does not replace the licenses of upstream or third-party material.
+
+Internet Computer upstream provenance
+https://github.com/dfinity/ic
+Pinned revision: ee8086a9773725fd1058832a9400297cf0990112
+Copyright © 2021 DFINITY Foundation
+PocketIC client: Copyright © 2023 DFINITY Foundation
+
+The upstream root license, PocketIC license and applicable Apache 2.0,
+Internet Computer Community Source 1.0 and Internet Computer Shared
+Community Source 1.0 license texts are preserved unmodified in LICENSES/.
+Upstream notices identify upstream rights holders, not ownership of the
+original IC Profiler contributions.
+
+Profiler integration modifications to upstream files are supplied in
+patches/ic/ and are dated 2026-10-27. The patch context and upstream-derived
+portions retain their applicable upstream terms, including the IC Community
+source conditions where applicable. The date identifies this integration;
+upstream material retains its own history and attribution.
+
+The server embeds upstream source with include_str!/include_bytes! and
+returns source excerpts in catalogs and trace data. Those portions retain
+the licenses of their source files. Keep their upstream paths, source
+identities, attribution and applicable license terms with redistributed
+excerpts. docs/licensing-inventory.json records the pinned source mapping.
+
+The combined server also contains third-party dependencies and may embed
+canister Wasm artifacts with their own terms. Binary distributions must
+include the applicable licenses and attribution notices and provide source
+availability information where required. The project's MIT license is not
+a license for every component of the combined binary.
+
+See docs/licensing.md for source locations and distribution information.
+This notice is informational and does not alter any license.

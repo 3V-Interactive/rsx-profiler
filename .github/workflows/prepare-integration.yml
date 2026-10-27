@@ -1,0 +1,30 @@
+name: Prepare integration
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify pinned inputs and assemble instrumented IC
+        run: |
+          scripts/refresh-manifest --check
+          scripts/prepare
+          scripts/prepare
+      - name: Preserve preparation receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-receipts
+          path: .build/receipts/
+          if-no-files-found: ignore
