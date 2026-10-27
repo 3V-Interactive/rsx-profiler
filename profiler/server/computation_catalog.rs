@@ -117,6 +117,18 @@ fn build_catalog() -> Value {
         "system_api_costs": system_api_costs(),
         "rust_usage": rust_usage(),
         "profiling_tools": crate::profiling::profiling_manual::manual(),
+        "query_concurrency": {
+            "enable": "Start the server with pocket-ic --concurrent-queries. This is a server startup flag, independent of profiler recording.",
+            "default": "Disabled: preserves upstream PocketIC's serialized per-instance operation behavior for tests.",
+            "enabled": "Queries use the native IC query scheduler and latest certified state while replicated execution continues. Query writes are discarded. The configured query worker and per-canister limits still apply.",
+            "http_query_admission_per_subnet_endpoint": ic_config::http_handler::Config::default().max_query_concurrent_requests.to_string(),
+            "http_read_state_admission_per_subnet_endpoint": ic_config::http_handler::Config::default().max_read_state_concurrent_requests.to_string(),
+            "overload": "Native HTTP endpoint/version pools shed excess requests with HTTP 429; capacity survives routing-context refreshes. The typed PocketIC query API uses its own bounded pool and a transient rejection.",
+            "capture": "System captures record metadata.server_query_execution.concurrent_queries alongside the binary identity.",
+            "fidelity": "Instruction limits and cycle prices are unchanged. This mode does not simulate other replicas or consensus-network traffic. Native contention, including ingress inspection sharing query workers, remains possible.",
+            "rust": "Start the server externally, then PocketIcBuilder::new().with_server_url(server_url).with_application_subnet().build(); use build_async().await inside an async runtime. The client does not implicitly enable concurrent queries when starting a server.",
+            "comparison": "Record the startup flag alongside the binary hash and workload. Serialized and concurrent modes are different workload experiments. The updated nonblocking client's busy/result polling yields to Tokio in either mode."
+        },
         "instruction_profiler_limits": {
             "module_origin_ranges": "The final instrumented origin map is bounded per compiled module, default 262144 ranges. Set --instruction-profile-max-origin-ranges RANGES or POCKET_IC_INSTRUCTION_PROFILE_MAX_ORIGIN_RANGES. For direct Rust embedder use Config.instruction_profile_max_origin_ranges. Zero intentionally retains no ranges.",
             "retained_trace": "The recorder retains traces and shared module dictionaries under a per-instance conservative size budget, default 64 MiB. Set --memory-access-trace-limit-mib MIB or POCKET_IC_MEMORY_ACCESS_TRACE_LIMIT_MIB (minimum 1, checked for host-size overflow). Larger maps can require both budgets to be increased; this is not a process RSS cap.",
@@ -194,7 +206,8 @@ fn rust_usage() -> Value {
             "example": "use candid::Principal;\nuse pocket_ic::PocketIc;\n\n// Use an instance with your optimized Rust Wasm already installed.\nfn profile(pic: &PocketIc, canister_id: Principal, sender: Principal, payload: Vec<u8>) {\n    pic.start_instruction_profiling(canister_id, 20);\n    pic.update_call(canister_id, sender, \"transfer\", payload).unwrap();\n    pic.stop_memory_access_tracing(canister_id);\n    let trace = pic.get_memory_access_trace(canister_id);\n    std::fs::write(\"trace.json\", serde_json::to_vec(&trace).unwrap()).unwrap();\n    let viewer = pic.start_memory_access_viewer(None);\n    println!(\"{viewer}#{}:{canister_id}\", pic.instance_id());\n}",
             "workload": "Create/fund/install the canister normally with PocketIcBuilder and the optimized final Wasm. Replace transfer and payload with the method and Candid-encoded arguments you want to measure. Use the same artifacts, subnet configuration and inputs for profiled/control comparisons.",
             "window": "The selected window is 1–10000 physical attempts, normally 20. Profiling starts memory tracing; tracing continues after the profile window is exhausted. Stop keeps existing records and does not cancel an in-flight attempt. Use clear_memory_access_trace only after persisting the export.",
-            "async_client": "The nonblocking PocketIC client exposes the same methods with .await. Do not call the blocking client inside an async runtime.",
+            "async_client": "The nonblocking PocketIC client exposes the same methods with .await; busy/background-result polling yields to Tokio. Do not call the blocking client inside an async runtime.",
+            "concurrent_queries": "Run pocket-ic --concurrent-queries --port 8000 externally, then let pic = pocket_ic::PocketIcBuilder::new().with_server_url(\"http://127.0.0.1:8000/\".parse().unwrap()).with_application_subnet().build(); use build_async().await in an async runtime. The default server mode preserves upstream's serialized per-instance operations. Enabled mode uses native query scheduling and certified-state reads concurrently with replicated execution, retaining query limits and discarding query writes.",
             "read_results": "Start with the viewer's internal-function ranking, exclusive rule/API/page breakdown, Origins and Call paths. Join each rule_id to charge_rules. Inspect ledger.reconciled, availability flags, detail truncation, installed module hash and actual commit/discard disposition. Reservations/prepayments and their refunds are separate from final consumption."
         },
         "optimized_source_artifacts": {

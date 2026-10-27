@@ -128,6 +128,21 @@ event parameters and totals. Runtime source excerpts do not supply the guest's d
 
 ## What is recorded
 
+For application-concurrency measurements, launch `pocket-ic --concurrent-queries`
+and connect clients to that server. The default retains upstream's serialized
+per-instance operation behavior for tests. The flag allows native IC query
+scheduling and latest-certified-state reads alongside replicated execution;
+configured query worker limits still apply and query writes are discarded.
+Instruction limits and cycle prices are unchanged. Other replicas and
+consensus-network traffic are not simulated. Record the startup mode with the
+measurement: serialized and concurrent workloads are different experiments.
+
+From Rust, start the server externally, then use
+`PocketIcBuilder::new().with_server_url(server_url).with_application_subnet().build()`
+or `build_async().await`. There is no implicit concurrency opt-in when the client
+launches a server. Use the updated nonblocking client so busy/result polling
+yields to Tokio instead of blocking a runtime thread.
+
 For disk-heavy benchmarks, launch the matching server with `pocket-ic --ram` or
 `POCKET_IC_RAM=1` in the benchmark environment. On Linux this moves temporary state,
 checkpoints and compiled-code caches to validated executable tmpfs (default

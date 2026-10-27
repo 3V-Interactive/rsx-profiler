@@ -65,6 +65,30 @@ After building, use the binary's embedded documentation:
 .build/target/debug/pocket-ic-server profile explain
 ```
 
+For concurrent application workloads, start the server explicitly:
+
+```sh
+pocket-ic --concurrent-queries --port 8000
+```
+
+Without this flag, PocketIC retains upstream's serialized per-instance operation
+behavior for tests. With it, queries use the native IC query scheduler and read
+certified state while replicated execution continues. Query writes are discarded;
+instruction limits and cycle prices are unchanged. Worker limits still apply.
+This does not simulate other replicas or consensus-network traffic.
+
+Rust clients connect to that server rather than launching the default server:
+
+```rust
+let pic = pocket_ic::PocketIcBuilder::new()
+    .with_server_url("http://127.0.0.1:8000/".parse().unwrap())
+    .with_application_subnet()
+    .build(); // Use build_async().await inside an async runtime.
+```
+
+Use the matching updated client. Its nonblocking request polling yields to Tokio
+while waiting for busy operations and background results.
+
 The [viewer guide](profiler/viewer/README.md) covers live and offline captures,
 snapshots and exports. The [agent guide](profiler/viewer/agent_guide.md) describes
 the JSON and MCP interfaces. [Measurement provenance](docs/benchmarking.md)

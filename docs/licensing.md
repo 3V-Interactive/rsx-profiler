@@ -31,19 +31,26 @@ ancestor. Several such files are symlinks to the IC Community license texts;
 the root Apache default does not override them.
 
 The [inventory](licensing-inventory.json) resolves that rule from Git objects,
-including files omitted by a sparse checkout. It records 58 extracted project
+including files omitted by a sparse checkout. It records 60 extracted project
 additions, the 174 existing upstream paths represented in the patch series,
 and 40 literal source/resource paths embedded by profiler Rust modules.
 It includes source hashes, governing upstream license paths and exact license
 copy hashes. Its `inventory_sha256` is SHA-256 of the compact, sorted-key JSON
 object with that field omitted, encoded as UTF-8 with `ensure_ascii=false`.
 
-All 58 addition paths are absent from the pristine baseline. An upstream
+All 60 addition paths are absent from the pristine baseline. An upstream
 directory default recorded for an addition describes its integration
 location; it does not establish that DFINITY authored that addition or that
 the addition contains copied upstream code. Original project-owned content
 is covered by the project's MIT grant. Any upstream-derived content remains
 subject to the upstream license.
+
+The concurrent-query service adapter at
+`overlay/rs/pocket_ic_server/src/pocket_ic/concurrent_queries.rs` adapts
+native PocketIC HTTP query and read-state helpers. It retains DFINITY
+attribution and Apache-2.0 terms. Its original regression tests at
+`overlay/rs/pocket_ic_server/tests/concurrent_queries.rs` are MIT. The
+inventory records these content licenses separately from directory defaults.
 
 Of the 174 existing patch targets, 89 resolve to Apache 2.0 and 85 to IC
 Community Source 1.0. In particular, upstream portions under `rs/consensus/`,

@@ -1,0 +1,1034 @@
+diff --git a/packages/pocket-ic/src/nonblocking.rs b/packages/pocket-ic/src/nonblocking.rs
+index c381c58cc5..1573dee339 100644
+--- a/packages/pocket-ic/src/nonblocking.rs
++++ b/packages/pocket-ic/src/nonblocking.rs
+@@ -2133,7 +2133,7 @@ impl PocketIc {
+                         );
+                     };
+                     loop {
+-                        std::thread::sleep(Duration::from_millis(POLLING_PERIOD_MS));
++                        tokio::time::sleep(Duration::from_millis(POLLING_PERIOD_MS)).await;
+                         let result = reqwest_client
+                             .get(
+                                 self.server_url
+@@ -2186,7 +2186,7 @@ impl PocketIc {
+             {
+                 panic!("request to PocketIC server timed out.");
+             }
+-            std::thread::sleep(Duration::from_millis(POLLING_PERIOD_MS));
++            tokio::time::sleep(Duration::from_millis(POLLING_PERIOD_MS)).await;
+         }
+     }
+ 
+@@ -2542,7 +2542,7 @@ pub async fn get_default_effective_canister_id(
+             .send()
+             .await?;
+         if res.status() == StatusCode::CONFLICT {
+-            std::thread::sleep(Duration::from_millis(POLLING_PERIOD_MS));
++            tokio::time::sleep(Duration::from_millis(POLLING_PERIOD_MS)).await;
+         } else {
+             break res.error_for_status()?;
+         }
+diff --git a/rs/pocket_ic_server/BUILD.bazel b/rs/pocket_ic_server/BUILD.bazel
+index cb50b6ac44..4c26372e32 100644
+--- a/rs/pocket_ic_server/BUILD.bazel
++++ b/rs/pocket_ic_server/BUILD.bazel
+@@ -274,6 +274,7 @@ MAINNET_NNS_CANISTER_ENV = {
+             "src/pocket_ic.rs",
+         ] + glob([
+             "src/state_api/**/*.rs",
++            "src/pocket_ic/**/*.rs",
+             "profiling/mod.rs",
+             "profiling/server/**/*.rs",
+         ]),
+@@ -439,3 +440,22 @@ rust_test(
+     tags = [],
+     deps = TEST_DEPENDENCIES,
+ )
++
++rust_test(
++    name = "concurrent_queries",
++    size = "large",
++    timeout = "long",
++    srcs = ["tests/concurrent_queries.rs"],
++    data = [
++        ":pocket-ic-server",
++        "@mozilla_root_ca_store//file",
++    ],
++    env = {
++        "POCKET_IC_BIN": "$(rootpath :pocket-ic-server)",
++        "RUST_TEST_THREADS": "1",
++        "SSL_CERT_FILE": "$(rootpath @mozilla_root_ca_store//file)",
++    },
++    exec_properties = {"test.cpu": "8"},
++    tags = ["requires-network"],
++    deps = TEST_DEPENDENCIES,
++)
+diff --git a/rs/pocket_ic_server/src/lib.rs b/rs/pocket_ic_server/src/lib.rs
+index e1e520aa8c..3d17cf9233 100644
+--- a/rs/pocket_ic_server/src/lib.rs
++++ b/rs/pocket_ic_server/src/lib.rs
+@@ -60,11 +60,34 @@ use pocket_ic::PocketIc;
+ use serde::Deserialize;
+ use std::fmt::Display;
+ 
++/// A native query/read-state service future. No blocking worker is held while queued.
++pub type ConcurrentQueryFuture =
++    std::pin::Pin<Box<dyn std::future::Future<Output = OpOut> + Send + 'static>>;
++
+ /// Represents an identifiable operation on PocketIC.
+ pub trait Operation {
+     /// Executes an operation.
+     fn compute(&self, pocket_ic: &mut PocketIc) -> OpOut;
+ 
++    /// Whether this operation can prepare an independent certified-state read.
++    fn is_concurrent_query(&self) -> bool {
++        false
++    }
++
++    /// Prepare a read without mutating the instance. None uses the serialized path.
++    fn compute_concurrent(
++        &self,
++        _context: &pocket_ic::ConcurrentQueryContext,
++    ) -> Option<ConcurrentQueryFuture> {
++        None
++    }
++
++    /// Only replicated round execution can overlap native certified-state reads.
++    /// Administrative operations retain exclusive lifecycle access.
++    fn allows_concurrent_queries(&self) -> bool {
++        false
++    }
++
+     /// True iff this operation should be retried if the instance is busy.
+     /// This must be the case if the caller cannot handle the error condition
+     /// of a busy instance.
+diff --git a/rs/pocket_ic_server/src/main.rs b/rs/pocket_ic_server/src/main.rs
+index 81029be867..810a9e6fcc 100644
+--- a/rs/pocket_ic_server/src/main.rs
++++ b/rs/pocket_ic_server/src/main.rs
+@@ -114,6 +114,10 @@ struct Args {
+     /// The viewer is not served if neither is set (unless it is started over HTTP).
+     #[clap(long)]
+     memory_access_viewer_port: Option<u16>,
++    /// Run native queries and certified-state reads alongside replicated execution.
++    /// The default preserves PocketIC's serialized operation behavior for tests.
++    #[clap(long)]
++    concurrent_queries: bool,
+     /// Keep temporary state, checkpoints and compiled modules on executable
+     /// tmpfs. Also enabled by POCKET_IC_RAM=1. IC execution and fees are unchanged.
+     #[clap(long)]
+@@ -372,6 +376,7 @@ async fn start(runtime: Arc<Runtime>, args: Args, storage_info: StorageInfo) {
+     // The shared, mutable state of the PocketIC process.
+     let api_state = PocketIcApiStateBuilder::default()
+         .with_port(real_port)
++        .with_concurrent_queries(args.concurrent_queries)
+         .build();
+     // A time-to-live mechanism: Requests bump this value, and the server
+     // gracefully shuts down when the value wasn't bumped for a while.
+diff --git a/rs/pocket_ic_server/src/pocket_ic.rs b/rs/pocket_ic_server/src/pocket_ic.rs
+index 8bd7a60058..4106e25540 100644
+--- a/rs/pocket_ic_server/src/pocket_ic.rs
++++ b/rs/pocket_ic_server/src/pocket_ic.rs
+@@ -1,3 +1,6 @@
++mod concurrent_queries;
++pub use concurrent_queries::ConcurrentQueryContext;
++
+ #[path = "../profiling/server/operations.rs"]
+ mod profiling_operations;
+ pub(crate) use profiling_operations::profile_direct_request;
+@@ -14,7 +17,7 @@ use crate::external_canister_types::{
+ use crate::memory_access_tracing::MemoryAccessTraceRecorder;
+ use crate::state_api::routes::into_api_response;
+ use crate::state_api::state::{HasStateLabel, OpOut, PocketIcError, StateLabel};
+-use crate::{BlobStore, OpId, Operation, SubnetBlockmakers};
++use crate::{BlobStore, ConcurrentQueryFuture, OpId, Operation, SubnetBlockmakers};
+ use askama::Template;
+ use async_trait::async_trait;
+ use axum::{
+@@ -3735,6 +3738,10 @@ impl Operation for SetCertifiedTime {
+         set_time(pic, self.time, true)
+     }
+ 
++    fn allows_concurrent_queries(&self) -> bool {
++        true
++    }
++
+     fn id(&self) -> OpId {
+         OpId(format!("set_certified_time_{}", self.time))
+     }
+@@ -3923,6 +3930,10 @@ impl Operation for ProcessCanisterHttpInternal {
+         OpOut::NoOutput
+     }
+ 
++    fn allows_concurrent_queries(&self) -> bool {
++        true
++    }
++
+     fn id(&self) -> OpId {
+         OpId("process_canister_http_internal".into())
+     }
+@@ -4406,6 +4417,10 @@ impl Operation for Tick {
+         OpOut::NoOutput
+     }
+ 
++    fn allows_concurrent_queries(&self) -> bool {
++        true
++    }
++
+     fn id(&self) -> OpId {
+         OpId("tick".to_string())
+     }
+@@ -4423,6 +4438,10 @@ impl Operation for AdvanceTimeAndTick {
+         OpOut::NoOutput
+     }
+ 
++    fn allows_concurrent_queries(&self) -> bool {
++        true
++    }
++
+     fn id(&self) -> OpId {
+         OpId(format!("advance_time_and_tick({:?})", self.0))
+     }
+@@ -4863,6 +4882,10 @@ impl Operation for SubmitIngressMessage {
+         }
+     }
+ 
++    fn allows_concurrent_queries(&self) -> bool {
++        true
++    }
++
+     fn id(&self) -> OpId {
+         let call_id = self.0.id();
+         OpId(format!("submit_update_{}", call_id.0))
+@@ -4978,6 +5001,10 @@ impl Operation for AwaitIngressMessage {
+         }
+     }
+ 
++    fn allows_concurrent_queries(&self) -> bool {
++        true
++    }
++
+     fn id(&self) -> OpId {
+         OpId(format!("await_update_{}", self.0.msg_id))
+     }
+@@ -5048,6 +5075,10 @@ impl Operation for IngressMessageStatus {
+         }
+     }
+ 
++    fn allows_concurrent_queries(&self) -> bool {
++        true
++    }
++
+     fn id(&self) -> OpId {
+         OpId(format!(
+             "ingress_status({},{:?},{:?})",
+@@ -5096,6 +5127,17 @@ impl Operation for Query {
+         }
+     }
+ 
++    fn is_concurrent_query(&self) -> bool {
++        true
++    }
++
++    fn compute_concurrent(
++        &self,
++        context: &ConcurrentQueryContext,
++    ) -> Option<ConcurrentQueryFuture> {
++        concurrent_queries::query(self, context)
++    }
++
+     fn id(&self) -> OpId {
+         let call_id = self.0.id();
+         OpId(format!("canister_query_{}", call_id.0))
+@@ -5383,6 +5425,10 @@ impl Operation for CallRequest {
+         true
+     }
+ 
++    fn allows_concurrent_queries(&self) -> bool {
++        true
++    }
++
+     fn id(&self) -> OpId {
+         let mut hasher = Sha256::new();
+         self.bytes.hash(&mut hasher);
+@@ -5430,66 +5476,15 @@ impl Operation for QueryRequest {
+             .map_err(PocketIcError::CanisterRequestRoutingError),
+         };
+         match subnet {
+-            Err(e) => OpOut::Error(e),
++            Err(error) => OpOut::Error(error),
+             Ok(subnet) => {
+-                let subnet_id = subnet.get_subnet_id();
+-                let delegation = pic.get_nns_delegation_for_subnet(subnet_id);
+-                let builder = delegation.map(|delegation| {
+-                    NNSDelegationBuilder::try_new(
+-                        delegation.certificate,
+-                        subnet_id,
+-                        &subnet.replica_logger,
+-                    )
+-                    .unwrap()
+-                });
+-                let (_, delegation_rx) = watch::channel(builder);
+-                let node = &subnet.nodes[0];
++                let delegation = pic.get_nns_delegation_for_subnet(subnet.get_subnet_id());
+                 subnet.certify_latest_state();
+-                let query_handler = subnet.query_handler.lock().unwrap().clone();
+-                let mainnet_root_of_trust =
+-                    IcRootOfTrust::from(icp_mainnet_root_public_key_for_testing());
+-                let svc = QueryServiceBuilder::builder(
+-                    subnet.replica_logger.clone(),
+-                    HttpHandlerMetrics::new(&MetricsRegistry::new()),
+-                    node.node_id,
+-                    Arc::new(PocketNodeSigner(node.node_signing_key.clone())),
+-                    subnet.registry_client.clone(),
+-                    Arc::new(StandaloneIngressSigVerifier),
+-                    NNSDelegationReader::new(delegation_rx, subnet.replica_logger.clone()),
+-                    query_handler,
+-                    subnet_id,
+-                    self.version,
+-                )
+-                .with_malicious_flags(pic.malicious_flags.clone())
+-                .with_time_source(subnet.time_source.clone())
+-                .with_additional_root_of_trust(mainnet_root_of_trust)
+-                .build_service();
+-
+-                let uri = match self.version {
+-                    query::Version::SubnetV3 => {
+-                        format!("/api/v3/subnet/{}/query", self.effective_principal_id)
+-                    }
+-                    _ => format!(
+-                        "/api/{}/canister/{}/query",
+-                        match self.version {
+-                            query::Version::V2 => "v2",
+-                            query::Version::V3 => "v3",
+-                            query::Version::SubnetV3 => unreachable!(),
+-                        },
+-                        self.effective_principal_id
+-                    ),
+-                };
+-
+-                let request = axum::http::Request::builder()
+-                    .method(Method::POST)
+-                    .header(CONTENT_TYPE, CONTENT_TYPE_CBOR)
+-                    .uri(uri)
+-                    .body(self.bytes.clone().into())
+-                    .unwrap();
+-                let resp = pic.runtime.block_on(svc.oneshot(request)).unwrap();
+-
+-                let fut: ApiResponse = Box::pin(into_api_response(resp));
+-                OpOut::RawResponse(fut.shared())
++                pic.runtime.block_on(self.execute_on_subnet(
++                    subnet,
++                    delegation,
++                    pic.malicious_flags.clone(),
++                ))
+             }
+         }
+     }
+@@ -5498,6 +5493,17 @@ impl Operation for QueryRequest {
+         true
+     }
+ 
++    fn is_concurrent_query(&self) -> bool {
++        true
++    }
++
++    fn compute_concurrent(
++        &self,
++        context: &ConcurrentQueryContext,
++    ) -> Option<ConcurrentQueryFuture> {
++        concurrent_queries::query_request(self, context)
++    }
++
+     fn id(&self) -> OpId {
+         let mut hasher = Sha256::new();
+         self.bytes.hash(&mut hasher);
+@@ -5520,63 +5526,27 @@ impl Operation for CanisterReadStateRequest {
+             EffectivePrincipal::CanisterId(self.effective_canister_id),
+             false,
+         ) {
+-            Err(e) => OpOut::Error(PocketIcError::CanisterRequestRoutingError(e)),
++            Err(error) => OpOut::Error(PocketIcError::CanisterRequestRoutingError(error)),
+             Ok(subnet) => {
+-                let subnet_id = subnet.get_subnet_id();
+-                let delegation = pic.get_nns_delegation_for_subnet(subnet_id);
++                let delegation = pic.get_nns_delegation_for_subnet(subnet.get_subnet_id());
+                 let nns_subnet_id = pic
+                     .nns_subnet()
+                     .map(|subnet| subnet.get_subnet_id())
+                     .expect(
+                         "The NNS subnet should already exist if we are already executing requests",
+                     );
+-                let builder = delegation.map(|delegation| {
+-                    NNSDelegationBuilder::try_new(
+-                        delegation.certificate,
+-                        subnet_id,
+-                        &subnet.replica_logger,
+-                    )
+-                    .unwrap()
+-                });
+-                let (_, delegation_rx) = watch::channel(builder);
+                 subnet.certify_latest_state();
+-                let metrics = HttpHandlerMetrics::new(&MetricsRegistry::new());
+-                let mainnet_root_of_trust =
+-                    IcRootOfTrust::from(icp_mainnet_root_public_key_for_testing());
+-                let svc = ReadStateServiceBuilder::builder(
+-                    subnet.replica_logger.clone(),
+-                    metrics,
+-                    subnet.state_manager.clone(),
+-                    subnet.registry_client.clone(),
+-                    Arc::new(StandaloneIngressSigVerifier),
+-                    NNSDelegationReader::new(delegation_rx, subnet.replica_logger.clone()),
+-                    nns_subnet_id,
+-                    self.version,
+-                    read_state::Target::Canister,
+-                )
+-                .with_malicious_flags(pic.malicious_flags.clone())
+-                .with_time_source(subnet.time_source.clone())
+-                .with_additional_root_of_trust(mainnet_root_of_trust)
+-                .build_service();
+-
+-                let version_str = match self.version {
+-                    read_state::Version::V2 => "v2",
+-                    read_state::Version::V3 => "v3",
+-                };
+-
+-                let request = axum::http::Request::builder()
+-                    .method(Method::POST)
+-                    .header(CONTENT_TYPE, CONTENT_TYPE_CBOR)
+-                    .uri(format!(
+-                        "/api/{version_str}/canister/{}/read_state",
+-                        PrincipalId(self.effective_canister_id.get().into())
++                pic.runtime
++                    .block_on(concurrent_queries::execute_read_state_request(
++                        subnet,
++                        nns_subnet_id,
++                        delegation,
++                        pic.malicious_flags.clone(),
++                        self.version,
++                        read_state::Target::Canister,
++                        PrincipalId(self.effective_canister_id.get().into()),
++                        self.bytes.clone(),
+                     ))
+-                    .body(self.bytes.clone().into())
+-                    .unwrap();
+-                let resp = pic.runtime.block_on(svc.oneshot(request)).unwrap();
+-
+-                let fut: ApiResponse = Box::pin(into_api_response(resp));
+-                OpOut::RawResponse(fut.shared())
+             }
+         }
+     }
+@@ -5585,6 +5555,17 @@ impl Operation for CanisterReadStateRequest {
+         true
+     }
+ 
++    fn is_concurrent_query(&self) -> bool {
++        true
++    }
++
++    fn compute_concurrent(
++        &self,
++        context: &ConcurrentQueryContext,
++    ) -> Option<ConcurrentQueryFuture> {
++        concurrent_queries::canister_read_state_request(self, context)
++    }
++
+     fn id(&self) -> OpId {
+         let mut hasher = Sha256::new();
+         self.bytes.hash(&mut hasher);
+@@ -5606,63 +5587,27 @@ pub struct SubnetReadStateRequest {
+ impl Operation for SubnetReadStateRequest {
+     fn compute(&self, pic: &mut PocketIc) -> OpOut {
+         match route(pic, EffectivePrincipal::SubnetId(self.subnet_id), false) {
+-            Err(e) => OpOut::Error(PocketIcError::SubnetRequestRoutingError(e)),
++            Err(error) => OpOut::Error(PocketIcError::SubnetRequestRoutingError(error)),
+             Ok(subnet) => {
+-                let subnet_id = subnet.get_subnet_id();
++                let delegation = pic.get_nns_delegation_for_subnet(subnet.get_subnet_id());
+                 let nns_subnet_id = pic
+                     .nns_subnet()
+                     .map(|subnet| subnet.get_subnet_id())
+                     .expect(
+                         "The NNS subnet should already exist if we are already executing requests",
+                     );
+-                let delegation = pic.get_nns_delegation_for_subnet(subnet_id);
+-                let builder = delegation.map(|delegation| {
+-                    NNSDelegationBuilder::try_new(
+-                        delegation.certificate,
+-                        subnet_id,
+-                        &subnet.replica_logger,
+-                    )
+-                    .unwrap()
+-                });
+-                let (_, delegation_rx) = watch::channel(builder);
+                 subnet.certify_latest_state();
+-                let metrics = HttpHandlerMetrics::new(&MetricsRegistry::new());
+-                let mainnet_root_of_trust =
+-                    IcRootOfTrust::from(icp_mainnet_root_public_key_for_testing());
+-                let svc = ReadStateServiceBuilder::builder(
+-                    subnet.replica_logger.clone(),
+-                    metrics,
+-                    subnet.state_manager.clone(),
+-                    subnet.registry_client.clone(),
+-                    Arc::new(StandaloneIngressSigVerifier),
+-                    NNSDelegationReader::new(delegation_rx, subnet.replica_logger.clone()),
+-                    nns_subnet_id,
+-                    self.version,
+-                    read_state::Target::Subnet,
+-                )
+-                .with_malicious_flags(pic.malicious_flags.clone())
+-                .with_time_source(subnet.time_source.clone())
+-                .with_additional_root_of_trust(mainnet_root_of_trust)
+-                .build_service();
+-
+-                let version_str = match self.version {
+-                    read_state::Version::V2 => "v2",
+-                    read_state::Version::V3 => "v3",
+-                };
+-
+-                let request = axum::http::Request::builder()
+-                    .method(Method::POST)
+-                    .header(CONTENT_TYPE, CONTENT_TYPE_CBOR)
+-                    .uri(format!(
+-                        "/api/{version_str}/subnet/{}/read_state",
+-                        PrincipalId(self.subnet_id.get().into())
++                pic.runtime
++                    .block_on(concurrent_queries::execute_read_state_request(
++                        subnet,
++                        nns_subnet_id,
++                        delegation,
++                        pic.malicious_flags.clone(),
++                        self.version,
++                        read_state::Target::Subnet,
++                        self.subnet_id.get(),
++                        self.bytes.clone(),
+                     ))
+-                    .body(self.bytes.clone().into())
+-                    .unwrap();
+-                let resp = pic.runtime.block_on(svc.oneshot(request)).unwrap();
+-
+-                let fut: ApiResponse = Box::pin(into_api_response(resp));
+-                OpOut::RawResponse(fut.shared())
+             }
+         }
+     }
+@@ -5671,6 +5616,17 @@ impl Operation for SubnetReadStateRequest {
+         true
+     }
+ 
++    fn is_concurrent_query(&self) -> bool {
++        true
++    }
++
++    fn compute_concurrent(
++        &self,
++        context: &ConcurrentQueryContext,
++    ) -> Option<ConcurrentQueryFuture> {
++        concurrent_queries::subnet_read_state_request(self, context)
++    }
++
+     fn id(&self) -> OpId {
+         let mut hasher = Sha256::new();
+         self.bytes.hash(&mut hasher);
+diff --git a/rs/pocket_ic_server/src/state_api/state.rs b/rs/pocket_ic_server/src/state_api/state.rs
+index 79aff62ffb..37179939c6 100644
+--- a/rs/pocket_ic_server/src/state_api/state.rs
++++ b/rs/pocket_ic_server/src/state_api/state.rs
+@@ -4,8 +4,8 @@ use crate::memory_access_tracing::MemoryAccessTraceRecorder;
+ /// Axum handlers operate on a global state of type ApiState, whose
+ /// interface guarantees consistency and determinism.
+ use crate::pocket_ic::{
+-    AdvanceTimeAndTick, ApiResponse, EffectivePrincipal, PocketIc, ProcessCanisterHttpInternal,
+-    SetCertifiedTime,
++    AdvanceTimeAndTick, ApiResponse, ConcurrentQueryContext, EffectivePrincipal, PocketIc,
++    ProcessCanisterHttpInternal, SetCertifiedTime,
+ };
+ use crate::{InstanceId, OpId, Operation};
+ use async_trait::async_trait;
+@@ -145,6 +145,32 @@ struct ProgressThread {
+ struct Instance {
+     progress_thread: Option<ProgressThread>,
+     state: InstanceState,
++    concurrent_queries: Option<ConcurrentQueries>,
++}
++
++struct ConcurrentQueries {
++    lifecycle: Arc<RwLock<()>>,
++    context: ConcurrentQueryContext,
++    next_request: u64,
++}
++
++impl ConcurrentQueries {
++    fn new(instance: &PocketIc) -> Self {
++        instance.enable_concurrent_queries();
++        Self {
++            lifecycle: Arc::new(RwLock::new(())),
++            context: instance.concurrent_query_context(None),
++            next_request: 0,
++        }
++    }
++}
++
++// The guard belongs to the detached job, including after an HTTP timeout/cancellation.
++// Keep it until native service futures and all their StateMachine handles are dropped.
++#[allow(dead_code)]
++enum QueryLifecycleGuard {
++    Shared(tokio::sync::OwnedRwLockReadGuard<()>),
++    Exclusive(tokio::sync::OwnedRwLockWriteGuard<()>),
+ }
+ 
+ struct HttpGateway {
+@@ -195,6 +221,7 @@ pub struct ApiState {
+     instances: Arc<RwLock<Vec<Mutex<Instance>>>>,
+     graph: Arc<RwLock<Graph>>,
+     seed: AtomicU64,
++    concurrent_queries: bool,
+     // PocketIC server port
+     port: Option<u16>,
+     // HTTP gateway infos (`None` = stopped)
+@@ -225,6 +252,7 @@ impl InstanceRecorder {
+ pub struct PocketIcApiStateBuilder {
+     initial_instances: Vec<PocketIc>,
+     port: Option<u16>,
++    concurrent_queries: bool,
+ }
+ 
+ impl PocketIcApiStateBuilder {
+@@ -239,6 +267,12 @@ impl PocketIcApiStateBuilder {
+         }
+     }
+ 
++    /// Opt in to the native IC query scheduler and concurrent certified-state reads.
++    pub fn with_concurrent_queries(mut self, enabled: bool) -> Self {
++        self.concurrent_queries = enabled;
++        self
++    }
++
+     /// Will make the given instance available in the initial state.
+     pub fn add_initial_instance(mut self, instance: PocketIc) -> Self {
+         self.initial_instances.push(instance);
+@@ -264,6 +298,9 @@ impl PocketIcApiStateBuilder {
+             .map(|instance| {
+                 Mutex::new(Instance {
+                     progress_thread: None,
++                    concurrent_queries: self
++                        .concurrent_queries
++                        .then(|| ConcurrentQueries::new(&instance)),
+                     state: InstanceState::Available(instance),
+                 })
+             })
+@@ -274,6 +311,7 @@ impl PocketIcApiStateBuilder {
+             instances,
+             graph: Arc::new(RwLock::new(Graph::default())),
+             seed: AtomicU64::new(0),
++            concurrent_queries: self.concurrent_queries,
+             port: self.port,
+             http_gateways: Arc::new(RwLock::new(Vec::new())),
+             memory_access_recorders: std::sync::RwLock::new(memory_access_recorders),
+@@ -598,12 +636,17 @@ impl Client for ReqwestClient {
+ // END ADAPTED from ic-gateway
+ 
+ impl ApiState {
++    pub fn concurrent_queries_enabled(&self) -> bool {
++        self.concurrent_queries
++    }
++
+     // Helper function for auto progress mode.
+     // Executes an operation to completion and returns its `OpOut`
+     // or `None` if the auto progress mode received a stop signal.
+     async fn execute_operation(
+         instances: Arc<RwLock<Vec<Mutex<Instance>>>>,
+         graph: Arc<RwLock<Graph>>,
++        concurrent_queries: bool,
+         instance_id: InstanceId,
+         op: impl Operation + Send + Sync + 'static,
+         rx: &mut Receiver<()>,
+@@ -616,6 +659,7 @@ impl ApiState {
+             match Self::update_instances_with_timeout(
+                 instances.clone(),
+                 graph.clone(),
++                concurrent_queries,
+                 op.clone(),
+                 instance_id,
+                 Some(AUTO_PROGRESS_OPERATION_TIMEOUT),
+@@ -708,15 +752,21 @@ impl ApiState {
+             .as_ref()
+             .map(|listener| listener.local_addr().unwrap().port());
+         // create the instance using `spawn_blocking` before acquiring a lock
+-        let instance = tokio::task::spawn_blocking(move || create_instance(seed, gateway_port))
+-            .await
+-            .expect("Failed to create PocketIC instance")?;
++        let concurrent_queries = self.concurrent_queries;
++        let (instance, query_context) = tokio::task::spawn_blocking(move || {
++            let instance = create_instance(seed, gateway_port)?;
++            let query_context = concurrent_queries.then(|| ConcurrentQueries::new(&instance));
++            Ok::<_, String>((instance, query_context))
++        })
++        .await
++        .expect("Failed to create PocketIC instance")?;
+         let topology = instance.topology();
+         let recorder = instance.memory_access_trace_recorder();
+         let mut instances = self.instances.write().await;
+         let instance_id = instances.len();
+         instances.push(Mutex::new(Instance {
+             progress_thread: None,
++            concurrent_queries: query_context,
+             state: InstanceState::Available(instance),
+         }));
+         // Publish the recorder before releasing the instance lock, so the
+@@ -785,6 +835,22 @@ impl ApiState {
+         // and can be actually deleted
+         self.stop_progress(instance_id).await;
+ 
++        // Stop admitting reads and drain detached jobs before dropping native handles.
++        // Never wait for the lifecycle lock while holding an instance/list lock.
++        let lifecycle = {
++            let instances = self.instances.read().await;
++            let instance = instances[instance_id].lock().await;
++            instance
++                .concurrent_queries
++                .as_ref()
++                .map(|queries| queries.lifecycle.clone())
++        };
++        let _query_drain = if let Some(lifecycle) = lifecycle {
++            Some(lifecycle.write_owned().await)
++        } else {
++            None
++        };
++
+         // finally, delete the instance
+         loop {
+             let instances = self.instances.read().await;
+@@ -1132,6 +1198,7 @@ impl ApiState {
+         let artificial_delay = Duration::from_millis(artificial_delay_ms.unwrap_or_default());
+         let instances_clone = self.instances.clone();
+         let graph = self.graph.clone();
++        let concurrent_queries = self.concurrent_queries;
+         let instances = self.instances.read().await;
+         let mut instance = instances[instance_id].lock().await;
+         if instance.progress_thread.is_none() {
+@@ -1150,6 +1217,7 @@ impl ApiState {
+                 if Self::execute_operation(
+                     instances_clone.clone(),
+                     graph.clone(),
++                    concurrent_queries,
+                     instance_id,
+                     op,
+                     &mut rx,
+@@ -1167,6 +1235,7 @@ impl ApiState {
+                         if Self::execute_operation(
+                             instances_clone.clone(),
+                             graph.clone(),
++                            concurrent_queries,
+                             instance_id,
+                             op,
+                             &mut rx,
+@@ -1180,6 +1249,7 @@ impl ApiState {
+                         if Self::execute_operation(
+                             instances_clone.clone(),
+                             graph.clone(),
++                            concurrent_queries,
+                             instance_id,
+                             op,
+                             &mut rx,
+@@ -1286,6 +1356,7 @@ impl ApiState {
+         Self::update_instances_with_timeout(
+             self.instances.clone(),
+             self.graph.clone(),
++            self.concurrent_queries,
+             op,
+             instance_id,
+             sync_wait_time,
+@@ -1298,6 +1369,7 @@ impl ApiState {
+     async fn update_instances_with_timeout<O>(
+         instances: Arc<RwLock<Vec<Mutex<Instance>>>>,
+         graph: Arc<RwLock<Graph>>,
++        concurrent_queries: bool,
+         op: Arc<O>,
+         instance_id: InstanceId,
+         sync_wait_time: Option<Duration>,
+@@ -1311,6 +1383,75 @@ impl ApiState {
+             "update_with_timeout::start instance_id={} op_id={}",
+             instance_id, op_id,
+         );
++        // Disabled mode uses the original dispatch path without extra admission locks.
++        let mut lifecycle_guard = None;
++        if concurrent_queries {
++            let lifecycle = {
++                let instances = instances.read().await;
++                let Some(instance) = instances.get(instance_id) else {
++                    return Err(UpdateError { message: "Instance not found".into() });
++                };
++                let instance = instance.lock().await;
++                if matches!(instance.state, InstanceState::Deleted) {
++                    return Err(UpdateError { message: "Instance was deleted".into() });
++                }
++                instance.concurrent_queries.as_ref().unwrap().lifecycle.clone()
++            };
++            let shared = op.is_concurrent_query() || op.allows_concurrent_queries();
++            let guard = if shared {
++                QueryLifecycleGuard::Shared(lifecycle.clone().read_owned().await)
++            } else {
++                QueryLifecycleGuard::Exclusive(lifecycle.clone().write_owned().await)
++            };
++            if op.is_concurrent_query() {
++                let prepared = {
++                    let instances = instances.read().await;
++                    let mut instance = instances[instance_id].lock().await;
++                    let state_label = match &instance.state {
++                        InstanceState::Available(pic) => pic.get_state_label(),
++                        InstanceState::Busy { state_label, .. } => state_label.clone(),
++                        InstanceState::Deleted => return Err(UpdateError {
++                            message: "Instance was deleted".into(),
++                        }),
++                    };
++                    let queries = instance.concurrent_queries.as_mut().unwrap();
++                    op.compute_concurrent(&queries.context).map(|future| {
++                        // Identical simultaneous reads need distinct graph results. Reads
++                        // never advance the replicated instance's state label.
++                        let request = queries.next_request;
++                        queries.next_request = queries.next_request.checked_add(1).unwrap();
++                        let id = OpId(format!("{};read={request}", op_id.0));
++                        (future, state_label, id)
++                    })
++                };
++                if let Some((future, state_label, op_id)) = prepared {
++                    let query_graph = graph.clone();
++                    let query_state = state_label.clone();
++                    let query_id = op_id.clone();
++                    let bg_handle = spawn(async move {
++                        let _guard = guard;
++                        let result = ic_system_profiler::instrument_future(
++                            "ic.pocketic.query.compute", future,
++                        ).await;
++                        query_graph.write().await.store_result(
++                            query_state.clone(), query_id,
++                            (query_state, result.clone()),
++                        );
++                        result
++                    });
++                    return Self::finish_operation(
++                        bg_handle, graph, state_label, op_id, sync_wait_time,
++                    ).await;
++                }
++                // E.g. unusual management queries can create topology through legacy
++                // routing. Drain readers before using that mutable path.
++                drop(guard);
++                lifecycle_guard = Some(QueryLifecycleGuard::Exclusive(lifecycle.write_owned().await));
++            } else {
++                lifecycle_guard = Some(guard);
++            }
++        }
++        let refresh_query_context = concurrent_queries;
+         let instances_cloned = instances.clone();
+         let instances_locked = instances_cloned.read().await;
+         let (bg_task, state_label) = if let Some(instance_mutex) = instances_locked.get(instance_id)
+@@ -1334,6 +1475,8 @@ impl ApiState {
+                     // move pocket_ic out
+ 
+                     let state_label = pocket_ic.get_state_label();
++                    let previous_query_context = instance.concurrent_queries.as_ref()
++                        .map(|queries| queries.context.clone());
+                     let busy = InstanceState::Busy {
+                         state_label: state_label.clone(),
+                         op_id: op_id.clone(),
+@@ -1349,6 +1492,7 @@ impl ApiState {
+                         let op_id = op_id.clone();
+                         let graph = graph.clone();
+                         move || {
++                            let _lifecycle_guard = lifecycle_guard;
+                             let _profile_worker = ic_system_profiler::enabled().then(|| {
+                                 ic_system_profiler::scope("ic.pocketic.operation.worker")
+                                     .attr("instance_id", instance_id as u64)
+@@ -1366,6 +1510,10 @@ impl ApiState {
+                                 let _profile_registry = ic_system_profiler::scope("ic.pocketic.operation.registry_sync");
+                                 pocket_ic.sync_registry_from_canister();
+                             }
++                            let query_context = refresh_query_context.then(|| {
++                                pocket_ic.enable_concurrent_queries();
++                                pocket_ic.concurrent_query_context(previous_query_context.as_ref())
++                            });
+                             pocket_ic.bump_state_label();
+                             let new_state_label = pocket_ic.get_state_label();
+                             // add result to graph, but grab instance lock first!
+@@ -1385,6 +1533,9 @@ impl ApiState {
+                                 );
+                                 std::mem::drop(pocket_ic);
+                             } else {
++                                if let Some(context) = query_context {
++                                    instance.concurrent_queries.as_mut().unwrap().context = context;
++                                }
+                                 instance.state = InstanceState::Available(pocket_ic);
+                             }
+                             trace!("bg_task::end instance_id={} op_id={}", instance_id, op_id);
+@@ -1414,34 +1565,27 @@ impl ApiState {
+         // See: https://docs.rs/tokio/latest/tokio/task/fn.spawn_blocking.html
+         let bg_handle = spawn_blocking(bg_task);
+ 
+-        // if the operation returns "in time" or there's no timeout, we return the result,
+-        // otherwise we indicate to the client that the operation has started.
+-        //
+-        // note: this assumes that cancelling the JoinHandle does not stop the execution of the
+-        // background task. This only works because the background thread, in this case, is a
+-        // kernel thread.
++        Self::finish_operation(bg_handle, graph, state_label, op_id, sync_wait_time).await
++    }).await
++    }
++    async fn finish_operation(
++        bg_handle: JoinHandle<OpOut>,
++        graph: Arc<RwLock<Graph>>,
++        state_label: StateLabel,
++        op_id: OpId,
++        sync_wait_time: Option<Duration>,
++    ) -> UpdateResult {
++        // Dropping a JoinHandle on timeout detaches the job. The job itself owns
++        // its lifecycle guard and publishes a result for graph polling.
+         let maybe_sync_result = if let Some(sync_wait_time) = sync_wait_time {
+             time::timeout(sync_wait_time, bg_handle).await.ok()
+         } else {
+             Some(bg_handle.await)
+         };
+         if let Some(sync_result) = maybe_sync_result {
+-            trace!(
+-                "update_with_timeout::synchronous instance_id={} op_id={}",
+-                instance_id, op_id,
+-            );
+-            let mut graph_guard = graph.write().await;
+-            graph_guard.prune_result(state_label, op_id);
+-            drop(graph_guard);
++            graph.write().await.prune_result(state_label, op_id);
+             return Ok(UpdateReply::Output(sync_result.unwrap()));
+         }
+-
+-        trace!(
+-            "update_with_timeout::timeout instance_id={} op_id={}",
+-            instance_id, op_id,
+-        );
+         Ok(UpdateReply::Started { state_label, op_id })
+-
+-    }).await
+     }
+ }
+diff --git a/rs/state_machine_tests/src/lib.rs b/rs/state_machine_tests/src/lib.rs
+index 292273903e..2287706279 100644
+--- a/rs/state_machine_tests/src/lib.rs
++++ b/rs/state_machine_tests/src/lib.rs
+@@ -202,7 +202,10 @@ use std::{
+     ops::Deref,
+     path::{Path, PathBuf},
+     string::ToString,
+-    sync::{Arc, Mutex, RwLock, atomic::AtomicU64},
++    sync::{
++        Arc, Mutex, RwLock,
++        atomic::{AtomicBool, AtomicU64},
++    },
+     time::{Duration, Instant, SystemTime},
+ };
+ use tempfile::TempDir;
+@@ -1247,6 +1250,9 @@ pub struct StateMachine {
+     /// Whether to flush the replicated state metrics channel after each round.
+     /// Defaults to `true` but can be overridden, e.g. for benchmarks.
+     pub flush_replicated_state_metrics: bool,
++    /// Publish certifications at the end of execution rounds for independent
++    /// query readers. This is host-only configuration, disabled by default.
++    certify_after_execution: AtomicBool,
+     consensus_time: Arc<PocketConsensusTime>,
+     ingress_pool: Arc<RwLock<PocketIngressPool>>,
+     ingress_manager: Arc<IngressManager>,
+@@ -2522,6 +2528,7 @@ impl StateMachine {
+             registry_client: registry_client.clone(),
+             state_manager,
+             flush_replicated_state_metrics: true,
++            certify_after_execution: AtomicBool::new(false),
+             consensus_time,
+             ingress_pool,
+             ingress_manager: ingress_manager.clone(),
+@@ -3360,6 +3367,10 @@ impl StateMachine {
+         }
+         assert_eq!(self.state_manager.latest_state_height(), batch_number);
+ 
++        if self.certify_after_execution.load(Ordering::Relaxed) {
++            self.certify_latest_state();
++        }
++
+         // Wait until the enqueued `ReplicatedStateMetrics::observe()` call has been
+         // processed by the background metrics thread.
+         if self.flush_replicated_state_metrics {
+@@ -4760,6 +4771,30 @@ impl StateMachine {
+         sender_info: Option<SignedSenderInfo>,
+     ) -> Result<WasmResult, UserError> {
+         self.certify_latest_state();
++        self.query_as_with_delegation_and_sender_info_on_certified_state(
++            sender,
++            receiver,
++            method,
++            method_payload,
++            delegation,
++            sender_info,
++        )
++    }
++
++    /// Queries the latest certified state through the native query scheduler.
++    /// Unlike [`Self::query_as_with_delegation_and_sender_info`], this method
++    /// never commits or certifies state, so it may run alongside execution.
++    /// The query handler obtains its certified snapshot when the scheduled
++    /// query starts, rather than retaining a snapshot while it is queued.
++    pub fn query_as_with_delegation_and_sender_info_on_certified_state(
++        &self,
++        sender: PrincipalId,
++        receiver: CanisterId,
++        method: impl ToString,
++        method_payload: Vec<u8>,
++        delegation: Option<(CertificateDelegation, CertificateDelegationMetadata)>,
++        sender_info: Option<SignedSenderInfo>,
++    ) -> Result<WasmResult, UserError> {
+         let user_query = Query {
+             source: QuerySource::User {
+                 user_id: UserId::from(sender),
+@@ -5429,6 +5464,15 @@ impl StateMachine {
+         certify_latest_state_helper(self.state_manager.clone(), &self.secret_key, self.subnet_id)
+     }
+ 
++    /// Enables independent certified-state query readers. The caller must own
++    /// the execution path while enabling this mode: certification of an empty
++    /// state machine can commit its initial state. Later certifications happen
++    /// on that same writer path after every completed execution round.
++    pub fn enable_concurrent_queries(&self) {
++        self.certify_latest_state();
++        self.certify_after_execution.store(true, Ordering::Relaxed);
++    }
++
+     /// Execute a block containing the latest xnet payload.
+     /// This function assumes the `StateMachine` was built with `StatMachineBuilder::build_with_subnets`.
+     pub fn execute_xnet(&self) {
+@@ -5911,3 +5955,28 @@ fn critical_error_test() {
+     sm.set_time(SystemTime::UNIX_EPOCH);
+     sm.tick();
+ }
++
++#[test]
++fn concurrent_queries_publish_round_certifications_without_reader_commits() {
++    let sm = StateMachineBuilder::new().build();
++    sm.tick();
++    assert!(sm.state_manager.latest_certified_height() < sm.state_manager.latest_state_height());
++
++    sm.enable_concurrent_queries();
++    for _ in 0..2 {
++        sm.tick();
++        let height = sm.state_manager.latest_state_height();
++        assert_eq!(sm.state_manager.latest_certified_height(), height);
++        let result = sm.query_as_with_delegation_and_sender_info_on_certified_state(
++            PrincipalId::new_anonymous(),
++            CanisterId::from_u64(42),
++            "missing",
++            Vec::new(),
++            None,
++            None,
++        );
++        assert!(result.is_err());
++        assert_eq!(sm.state_manager.latest_state_height(), height);
++        assert_eq!(sm.state_manager.latest_certified_height(), height);
++    }
++}

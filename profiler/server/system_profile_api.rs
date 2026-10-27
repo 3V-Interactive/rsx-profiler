@@ -406,7 +406,7 @@ pub fn dispatch_sync(
             {
                 return Err(format!("PocketIC instance {id} not found"));
             }
-            if app.is_some() {
+            if let Some(app) = app {
                 let identity = crate::memory_access_tracing::server_identity();
                 let mut metadata = if config.metadata.is_object() {
                     config.metadata.clone()
@@ -416,6 +416,11 @@ pub fn dispatch_sync(
                 metadata["server_generation"] = json!(identity.generation);
                 metadata["server_binary_hash"] = json!(identity.binary_hash);
                 metadata["server_storage"] = server_storage_metadata();
+                metadata["server_query_execution"] = json!({
+                    "concurrent_queries": app.api_state.concurrent_queries_enabled(),
+                    "scheduler": "native_ic",
+                    "replica_count_simulated": 1,
+                });
                 config.metadata = metadata;
             }
             let result = ic_system_profiler::start(config)?;

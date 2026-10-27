@@ -44,6 +44,24 @@ instruction and cycle reconciliation, scheduler-round accounting, or snapshot
 boundaries as applicable. Keep workload artifacts immutable. Do not convert a
 compile, fixture test or historical capture into a new performance claim.
 
+## Concurrent query mode
+
+Native checks for `--concurrent-queries`:
+
+```sh
+scripts/test -- -p pocket-ic-server --test concurrent_queries -- --test-threads=1
+scripts/test -- -p pocket-ic-server -p ic-state-machine-tests --lib
+```
+
+The integration suite starts separate servers with the flag omitted and enabled.
+It checks serialized versus overlapping rounds, unchanged instruction/cycle
+charges, discarded query writes, update and direct-memory-commit freshness,
+200 queued queries alongside already-admitted replicated execution, signed HTTP
+queries, verified canister/subnet certificates, distinct polling results, and
+safe instance deletion. New ingress admission can still wait for native query
+workers during `inspect_message`, as it does on the IC. Unit checks cover
+per-round certification and HTTP admission capacity across context refreshes.
+
 ## Initial extraction validation
 
 On 2026-10-27 the assembled tree matched the complete captured IC working state

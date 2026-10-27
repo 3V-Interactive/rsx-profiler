@@ -11,15 +11,16 @@
   },
   "scope_notes": [
     "Nearest upstream LICENSE is resolved from the pinned Git tree, following LICENSE symlinks.",
-    "All 58 extracted project-addition paths are absent from this pristine upstream revision. Their upstream directory defaults describe integration locations, not authorship or derivative status.",
+    "All 60 extracted project-addition paths are absent from this pristine upstream revision. Their upstream directory defaults describe integration locations, not authorship or derivative status.",
     "For existing upstream files, baseline_sha256 identifies pristine source, not the patched file or exact compiled excerpt. The ordered patch hashes and project source hashes identify the integration inputs.",
     "This baseline source inventory does not enumerate all binary dependencies, native subcomponents or downloaded canister Wasms. Generate a complete inventory and notices for the actual release candidate.",
-    "profiler/LICENSE repeats the project MIT grant for original profiler source when assembled inside IC; upstream-derived and embedded portions retain their applicable terms. Cargo package attribution identifies Neutrinomic contributors."
+    "profiler/LICENSE repeats the project MIT grant for original profiler source when assembled inside IC; upstream-derived and embedded portions retain their applicable terms. Cargo package attribution identifies Neutrinomic contributors.",
+    "The concurrent-query service adapter retains Apache-2.0 terms for native PocketIC-derived HTTP helpers; its original integration tests are MIT. Per-file content_license entries identify these scopes separately from upstream directory defaults."
   ],
   "summary": {
-    "copied_files": 58,
+    "copied_files": 60,
     "copied_upstream_location_defaults": {
-      "Apache-2.0": 54,
+      "Apache-2.0": 56,
       "LicenseRef-IC-1.0": 4
     },
     "patched_upstream_files": 174,
@@ -221,7 +222,7 @@
     {
       "path": "profiler/server/computation_catalog.rs",
       "integration_path": "rs/pocket_ic_server/profiling/server/computation_catalog.rs",
-      "sha256": "31160105d776a28f110ed117600673faffeaa03955e97f7cf0225e849947e775",
+      "sha256": "d10094be2f35674304e96246befa6b0cb787f04efabb41b9f3f0dfbbf637bea9",
       "exists_at_upstream_pin": false,
       "upstream_location_license": "LICENSE"
     },
@@ -291,7 +292,7 @@
     {
       "path": "profiler/server/profiling_manual.rs",
       "integration_path": "rs/pocket_ic_server/profiling/server/profiling_manual.rs",
-      "sha256": "041e59716ea213ee1acc37d3878e8a434f9cf630b02e45b810babec9cbacfbe0",
+      "sha256": "e986744ee4d8e141f17d09768b0b894971a7e294c164456812750ccbd9137869",
       "exists_at_upstream_pin": false,
       "upstream_location_license": "LICENSE"
     },
@@ -305,7 +306,7 @@
     {
       "path": "profiler/server/system_profile_api.rs",
       "integration_path": "rs/pocket_ic_server/profiling/server/system_profile_api.rs",
-      "sha256": "058616eb1fc767d9850d43e36dda604ade35674276b6a4ae150ed449d4b6b98e",
+      "sha256": "c57192ac709f3937fc6f6d9df828b2121584988b33259dc8a280f0b21ba9e53a",
       "exists_at_upstream_pin": false,
       "upstream_location_license": "LICENSE"
     },
@@ -452,7 +453,7 @@
     {
       "path": "profiler/viewer/agent_guide.md",
       "integration_path": "rs/pocket_ic_server/profiling/viewer/agent_guide.md",
-      "sha256": "facb134e8bef9db23790afa64e5cce1cba48cc12fb33def71a13d887c84bcbb8",
+      "sha256": "87426acb2c665fbf342b1ac627f635d2ee6cee7a8b729308832209f6cac29355",
       "exists_at_upstream_pin": false,
       "upstream_location_license": "LICENSE"
     },
@@ -518,6 +519,25 @@
       "sha256": "96244875b342fe8b6a550b0c9a852b8b3cbfbd42bf635e2976329fa55687eead",
       "exists_at_upstream_pin": false,
       "upstream_location_license": "LICENSE"
+    },
+    {
+      "path": "overlay/rs/pocket_ic_server/src/pocket_ic/concurrent_queries.rs",
+      "integration_path": "rs/pocket_ic_server/src/pocket_ic/concurrent_queries.rs",
+      "sha256": "2f66ca4f224b4ad45dae47138fda30eb943c296263d12e59618565db9107eccf",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE",
+      "content_license": "Apache-2.0",
+      "upstream_derived": true,
+      "derivation": "Contains adapted native PocketIC query and read-state HTTP service construction. Preserves DFINITY attribution and Apache-2.0 terms."
+    },
+    {
+      "path": "overlay/rs/pocket_ic_server/tests/concurrent_queries.rs",
+      "integration_path": "rs/pocket_ic_server/tests/concurrent_queries.rs",
+      "sha256": "0e08573db864cf84ceca460f57747eb7dcb80d186cf2b7c0fb3574cbeefe032d",
+      "exists_at_upstream_pin": false,
+      "upstream_location_license": "LICENSE",
+      "content_license": "MIT",
+      "upstream_derived": false
     }
   ],
   "ordered_patches": [
@@ -1408,6 +1428,47 @@
           "upstream_license": "LICENSE"
         }
       ]
+    },
+    {
+      "path": "patches/ic/0004-concurrent-queries.patch",
+      "sha256": "ac50350a652d919cf004a81f18ac9d666a3a00dcdb2705d5276faabc618e3fef",
+      "upstream_files": [
+        {
+          "path": "packages/pocket-ic/src/nonblocking.rs",
+          "baseline_sha256": "114ed075d12721ea0584816f10edd61301ec694ab99e493d3eb0b4f33b85c546",
+          "upstream_license": "packages/pocket-ic/LICENSE"
+        },
+        {
+          "path": "rs/pocket_ic_server/BUILD.bazel",
+          "baseline_sha256": "2802252723c6fc8c5546b4c580aea8e1b93135dc7b156b0f7a71e49d417058c1",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/pocket_ic_server/src/lib.rs",
+          "baseline_sha256": "d3c7f181724ec370e84cd3b7520757869fc15a28fac6cb49a313a0258ca80fbe",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/pocket_ic_server/src/main.rs",
+          "baseline_sha256": "7bd35b4c4d9d5c918f71f25c510a17c645fab395efac6c2c461f434ab7e235c7",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/pocket_ic_server/src/pocket_ic.rs",
+          "baseline_sha256": "cc476d862f5eb03cfed82706b47ef7830288315a6fc5a2af18ee273d8be1b198",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/pocket_ic_server/src/state_api/state.rs",
+          "baseline_sha256": "eab7b0b03af804c14f414f0e5d63cdcedc2075f7969ab7bdeae7977297fa45ae",
+          "upstream_license": "LICENSE"
+        },
+        {
+          "path": "rs/state_machine_tests/src/lib.rs",
+          "baseline_sha256": "3f4f4192ffb818e0a1cba7e9b87dd308d61120c1259b7c7e832cf9c523a6e6c9",
+          "upstream_license": "LICENSE"
+        }
+      ]
     }
   ],
   "embedded_paths": [
@@ -1830,7 +1891,7 @@
       "upstream_location_license": "LICENSE",
       "exists_at_upstream_pin": false,
       "project_path": "profiler/viewer/agent_guide.md",
-      "project_sha256": "facb134e8bef9db23790afa64e5cce1cba48cc12fb33def71a13d887c84bcbb8"
+      "project_sha256": "87426acb2c665fbf342b1ac627f635d2ee6cee7a8b729308832209f6cac29355"
     },
     {
       "path": "rs/pocket_ic_server/profiling/viewer/viewer.html",
@@ -1918,5 +1979,5 @@
       "baseline_sha256": "03b9e84c1e225e33ad5a898f3641856bb3aee3e2dfcffd355a4dec7cbf9a922d"
     }
   ],
-  "inventory_sha256": "9637b71d33aca4ab9ad8479ac8e76588fd1755bdd162174bef607f75cd3c83a6"
+  "inventory_sha256": "89ec29993e1e3618902e410f7f78b09cc94363357d003d418aa96695a8f0ae6d"
 }

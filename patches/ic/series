@@ -1,3 +1,4 @@
 0001-workspace-and-build.patch
 0002-replica-runtime-hooks.patch
 0003-pocketic-client-and-server.patch
+0004-concurrent-queries.patch
