@@ -1,28 +1,16 @@
-# Profiler workspace references
+# RSX IC Profiler workspace
 
-The reference images were generated with the built-in image generation tool from
-screenshots of the existing viewer containing real PocketIC traces. The process
-was an initial proposal, an annotated expert critique, then a refined Memory
-design and its matching Compute design. The implementation uses native HTML,
-CSS, canvas and actual profiler data; these mockups are design references only.
+These are browser captures of the shipping HTML viewer at 1440 × 900. Each uses a retained ICP ledger transfer. Open a trace or query a live PocketIC server to explore the same views.
 
-- `reference-memory.png`: dominant byte-memory contact sheet, compact context
-  strip, shared execution navigation and Summary/Details inspector.
-- `reference-compute.png`: metered-block cost mosaic and linked block table,
-  using the same workspace geometry.
+- [Compute](reference-compute.png) shows an `icrc1_transfer` execution charged 1,428,474 instructions. Each green tile is sized by its recorded prepaid Wasm block cost. The selected block opens its original function and charge in the inspector. Page and API charges are accounted separately.
+- [Memory](reference-memory.png) shows byte reads between captured snapshots immediately before and after the first transfer. Each square represents a 64 KiB page. The viewer preserves the native read-mask pixels and their brightness scale. The selected heap page has its own byte count at right.
 
-Generated illustrations can contain incorrect units, figures or chart geometry.
-Implementation follows the API evidence: 64 KiB pages, distinct heap/stable
-addresses, independent value changes and logical writes, area proportional to
-retained prepaid block charges, and an execution-sequence timeline. Long hashes
-and raw coordinates remain available in Details. Unknown or truncated evidence
-does not become zero or complete attribution.
+## Visual conventions
 
-Design principles: progressive disclosure; a stable primary tab hierarchy;
-12 px body text and compact secondary labels; tabular numeric alignment; at
-least 4.5:1 contrast for small text; semantic colors with labels; bounded internal
-overflow; consistent page geometry across Data/Reads/Writes; keyboard focus and
-tab navigation. The target desktop viewports are 1440×900 and 1366×768.
+Use a paper workspace, white data surfaces and one thin rule between neighboring regions. Inter gives the application and chart headings a clear hierarchy. Use small IBM Plex Mono labels for units and evidence. Both typefaces are embedded so saved reports can be read offline. Reserve forest green for navigation and the compute map. Blue and amber distinguish page reads and writes. The byte inspector uses the export’s native data, read and write palettes.
 
-The full authoring briefs, draft, critique, and before/after captures are saved in
-`/srv/shared/demo/pocketic-redesign/`.
+The selected execution, timeline and inspector stay in place as the workspace changes. Put detailed coordinates and raw evidence in the inspector. Keep outcomes, truncation and unavailable measurements explicit. Charts and tables support keyboard navigation and native scrolling. The dark theme uses the same structure.
+
+## Retained sources
+
+The Compute capture uses the first execution of `pocketic-live/trace.json`. The Memory capture uses `icp-ledger-transfer-trace.json` with the matching `icp-ledger-transfer-reads-cli.json` metadata and PNG. These recordings are held in the local development evidence archive at `/srv/shared/demo`.

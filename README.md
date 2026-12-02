@@ -22,8 +22,8 @@ under `.build/ic`; the submodule is never the working integration tree.
 Clone with the upstream submodule:
 
 ```sh
-git clone --recurse-submodules git@github.com:Neutrinomic/ic-profiler.git
-cd ic-profiler
+git clone --recurse-submodules https://github.com/3V-Interactive/rsx-profiler.git
+cd rsx-profiler
 # For an existing clone:
 git submodule update --init upstream/ic
 ```
@@ -90,7 +90,9 @@ Use the matching updated client. Its nonblocking request polling yields to Tokio
 while waiting for busy operations and background results.
 
 The [viewer guide](profiler/viewer/README.md) covers live and offline captures,
-snapshots and exports. The [agent guide](profiler/viewer/agent_guide.md) describes
+snapshots and exports. The [viewer design](profiler/viewer/design/README.md)
+shows the Compute and Memory workspaces on captured ledger transfers. The
+[agent guide](profiler/viewer/agent_guide.md) describes
 the JSON and MCP interfaces. [Measurement provenance](docs/benchmarking.md)
 explains how to record source, toolchain, patch and binary identities.
 The preserved source-local guides use IC-relative paths and Cargo commands for

@@ -460,28 +460,28 @@
     {
       "path": "profiler/viewer/design/README.md",
       "integration_path": "rs/pocket_ic_server/profiling/viewer/design/README.md",
-      "sha256": "548583ed462409873b7335eb5303693e89ba4b6a9a582e5a3d306b2cdb7b4691",
+      "sha256": "22d62273c9ff3c94016f7449c05d690efcabab191642d56a20e9415a83dfc20c",
       "exists_at_upstream_pin": false,
       "upstream_location_license": "LICENSE"
     },
     {
       "path": "profiler/viewer/design/reference-compute.png",
       "integration_path": "rs/pocket_ic_server/profiling/viewer/design/reference-compute.png",
-      "sha256": "2020214397b09f9dda9b897280da2eb2f25ce2e9795a8f435d875fa21f3dcae0",
+      "sha256": "cee21617b944313c0376098b6ba0bdd3abe7d055dc6235ececb4851c319bce8f",
       "exists_at_upstream_pin": false,
       "upstream_location_license": "LICENSE"
     },
     {
       "path": "profiler/viewer/design/reference-memory.png",
       "integration_path": "rs/pocket_ic_server/profiling/viewer/design/reference-memory.png",
-      "sha256": "0e56a735832f59af3854fa6bc48309303721c216190eb2b8b066abc47c9dcd92",
+      "sha256": "aee52358c2d222f507ae827bad36d6936426c42f5511dc7602743eb2220e3952",
       "exists_at_upstream_pin": false,
       "upstream_location_license": "LICENSE"
     },
     {
       "path": "profiler/viewer/memory_access_viewer.py",
       "integration_path": "rs/pocket_ic_server/profiling/viewer/memory_access_viewer.py",
-      "sha256": "d2cff5fe1a453fd807101d77cf74fd452b138cb8f5c31784594c49dd08565672",
+      "sha256": "85dd1c8c6b655b8a488269979363d3b4ed4b1548178272e134c57cc7a4e28d76",
       "exists_at_upstream_pin": false,
       "upstream_location_license": "LICENSE"
     },
@@ -516,7 +516,7 @@
     {
       "path": "profiler/viewer/viewer.html",
       "integration_path": "rs/pocket_ic_server/profiling/viewer/viewer.html",
-      "sha256": "96244875b342fe8b6a550b0c9a852b8b3cbfbd42bf635e2976329fa55687eead",
+      "sha256": "2fd5fc6446d04ce7d48290c13477bb55739a1fb5f5f75c5b7b3e7f5405a2ff57",
       "exists_at_upstream_pin": false,
       "upstream_location_license": "LICENSE"
     },
@@ -1979,5 +1979,5 @@
       "baseline_sha256": "03b9e84c1e225e33ad5a898f3641856bb3aee3e2dfcffd355a4dec7cbf9a922d"
     }
   ],
-  "inventory_sha256": "89ec29993e1e3618902e410f7f78b09cc94363357d003d418aa96695a8f0ae6d"
+  "inventory_sha256": "ee62c6ef8871a835564a285006851d39e3261e3dd3af12325ebec3df317803dc"
 }
