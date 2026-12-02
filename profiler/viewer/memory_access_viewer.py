@@ -640,7 +640,7 @@ def cmd_html(args):
     html = template.replace(DATA_PLACEHOLDER, f'<script type="application/json" id="trace-data">{data}</script>', 1)
     if args.title:
         safe = args.title.replace("&", "&amp;").replace("<", "&lt;")
-        html = html.replace("<title>Memory Access Trace</title>", f"<title>{safe}</title>", 1)
+        html = html.replace("<title>RSX IC Profiler</title>", f"<title>{safe}</title>", 1)
     atomic_write(args.output, html)
     total = sum(len(t["executions"]) for t in traces)
     print(f"Wrote {args.output} ({len(traces)} canister(s), {total} executions).")

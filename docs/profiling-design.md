@@ -309,7 +309,7 @@ Deduplicate logical work when combining replicated traces, but retain each node'
 
 ## 7. UI design
 
-Extend the existing compact viewer instead of making a second unrelated dashboard. The starting references are [Memory](rs/pocket_ic_server/profiling/viewer/design/reference-memory.png), [Compute](rs/pocket_ic_server/profiling/viewer/design/reference-compute.png), and the current [live-viewer capture](../demo/pocketic-live/memory-20261026-data.png). Preserve the large memory visualization and existing Data/Reads/Writes behavior when drilling into a canister.
+The System workspace shares the navigation, inspector and timeline layout with the canister profiler. The [Memory capture](../profiler/viewer/design/reference-memory.png) and [Compute capture](../profiler/viewer/design/reference-compute.png) show the live interface conventions. Preserve the large memory visualization and existing Data/Reads/Writes behavior when drilling into a canister.
 
 Add one primary **System** workspace beside **Memory / Compute / Executions**. System contains **Overview / Calls / Components / Resources / Pricing**. Deep resource details have secondary CPU / Memory / Storage / Network views rather than one dashboard showing every chart.
 

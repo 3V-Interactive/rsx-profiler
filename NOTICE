@@ -37,3 +37,7 @@ a license for every component of the combined binary.
 
 See docs/licensing.md for source locations and distribution information.
 This notice is informational and does not alter any license.
+
+The self-contained viewer includes Inter and IBM Plex Mono font subsets under
+the SIL Open Font License 1.1. The font notices and terms are included in the
+viewer HTML and in LICENSES/Inter-LICENSE.txt and LICENSES/IBM-Plex-LICENSE.txt.
